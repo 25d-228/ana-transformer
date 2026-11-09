@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="619" viewBox="0 0 1000 619">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="500" y="42" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#172333">Ordered low-rank (without analogy)</text>
+<text x="500" y="76" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#526377">Shared projection with small branches</text>
+<rect x="170" y="110" width="660" height="52" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="141" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Input x</text>
+<rect x="70" y="192" width="400" height="52" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="270" y="223" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Shared projection + scales</text>
+<rect x="530" y="192" width="400" height="77" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="730" y="223" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Small Q/K/V branches</text>
+<text x="730" y="250" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Original input x</text>
+<path d="M500,162 L500,177 L270,177 L270,192" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="270,192 264,180 276,180" fill="#42536b"/>
+<path d="M500,162 L500,177 L730,177 L730,192" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="730,192 724,180 736,180" fill="#42536b"/>
+<rect x="170" y="299" width="660" height="52" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="330" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Add by role</text>
+<path d="M270,244 L270,271.5 L500,271.5 L500,299" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,299 494,287 506,287" fill="#42536b"/>
+<path d="M730,269 L730,284 L500,284 L500,299" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,299 494,287 506,287" fill="#42536b"/>
+<rect x="170" y="381" width="660" height="52" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="412" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Attention (Q, K, V)</text>
+<path d="M500,351 L500,366 L500,366 L500,381" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,381 494,369 506,369" fill="#42536b"/>
+<rect x="170" y="461" width="660" height="52" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="492" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Output projection</text>
+<path d="M500,433 L500,447 L500,447 L500,461" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,461 494,449 506,449" fill="#42536b"/>
+<text x="500" y="551" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="normal" fill="#526377">Branches: encoder + cross-attention. Decoder self: shared.</text>
+<text x="500" y="578" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="normal" fill="#526377">No analogy, positive conversion, or sorting.</text>
+</svg>

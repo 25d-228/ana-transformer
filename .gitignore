@@ -6,6 +6,7 @@ __pycache__/
 # Build products and development caches
 *.egg-info/
 /.ruff_cache/
+.ipynb_checkpoints/
 /build/
 /dist/
 
@@ -32,4 +33,4 @@ __pycache__/
 .env.*
 .DS_Store
 
-# Keep uv.lock, recorded results/, source code, and figures/ in Git.
+# Keep uv.lock, recorded results/, source code, and diagrams/ in Git.

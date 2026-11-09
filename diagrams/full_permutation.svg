@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="779" viewBox="0 0 1000 779">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="500" y="42" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#172333">Full permutation</text>
+<text x="500" y="76" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#526377">Full shuffles, then local mixing</text>
+<rect x="170" y="110" width="660" height="52" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="141" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Input x</text>
+<rect x="170" y="190" width="660" height="52" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="221" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Shared projection</text>
+<path d="M500,162 L500,176 L500,176 L500,190" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,190 494,178 506,178" fill="#42536b"/>
+<rect x="45" y="272" width="270" height="52" rx="12" fill="#e8efff" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="180" y="303" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Q: keep order</text>
+<path d="M500,242 L500,257 L180,257 L180,272" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="180,272 174,260 186,260" fill="#42536b"/>
+<rect x="365" y="272" width="270" height="52" rx="12" fill="#e8efff" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="303" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">K: Beneš shuffle</text>
+<path d="M500,242 L500,257 L500,257 L500,272" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,272 494,260 506,260" fill="#42536b"/>
+<rect x="685" y="272" width="270" height="52" rx="12" fill="#e8efff" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="820" y="303" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">V: Beneš shuffle</text>
+<path d="M500,242 L500,257 L820,257 L820,272" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="820,272 814,260 826,260" fill="#42536b"/>
+<rect x="170" y="354" width="660" height="77" rx="12" fill="#e8efff" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="385" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Mix 8 forms per Q/K/V role</text>
+<text x="500" y="412" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Token-dependent weights; scale fixed at 1</text>
+<path d="M180,324 L180,339 L500,339 L500,354" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,354 494,342 506,342" fill="#42536b"/>
+<path d="M500,324 L500,339 L500,339 L500,354" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,354 494,342 506,342" fill="#42536b"/>
+<path d="M820,324 L820,339 L500,339 L500,354" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,354 494,342 506,342" fill="#42536b"/>
+<rect x="170" y="459" width="660" height="52" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="490" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Blend + channel scales</text>
+<path d="M500,431 L500,445 L500,445 L500,459" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,459 494,447 506,447" fill="#42536b"/>
+<rect x="170" y="541" width="660" height="52" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="572" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Attention (Q, K, V)</text>
+<path d="M500,511 L500,526 L500,526 L500,541" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,541 494,529 506,529" fill="#42536b"/>
+<rect x="170" y="621" width="660" height="52" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="652" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Output projection</text>
+<path d="M500,593 L500,607 L500,607 L500,621" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,621 494,609 506,609" fill="#42536b"/>
+<text x="500" y="711" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="normal" fill="#526377">Encoder only. Full shuffles are the same for every input.</text>
+<text x="500" y="738" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="normal" fill="#526377">No positive or ordering check.</text>
+</svg>

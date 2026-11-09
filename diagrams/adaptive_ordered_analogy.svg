@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1119" viewBox="0 0 1000 1119">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="500" y="42" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#172333">Adaptive ordered analogy</text>
+<text x="500" y="76" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#526377">Analogy changes before the shared projection</text>
+<rect x="170" y="110" width="660" height="52" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="141" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Input x</text>
+<rect x="170" y="190" width="660" height="77" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="221" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Group channels</text>
+<text x="500" y="248" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Input-dependent Beneš permutation</text>
+<path d="M500,162 L500,176 L500,176 L500,190" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,190 494,178 506,178" fill="#42536b"/>
+<rect x="170" y="295" width="660" height="77" rx="12" fill="#fff3dc" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="326" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Positive quadraples: sort + check</text>
+<text x="500" y="353" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Two positive versions; 0 &lt; a &lt; b ≤ c &lt; d</text>
+<path d="M500,267 L500,281 L500,281 L500,295" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,295 494,283 506,283" fill="#42536b"/>
+<rect x="170" y="400" width="660" height="77" rx="12" fill="#f1eaff" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="431" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Q/K/V: choose 1 of 8 forms</text>
+<text x="500" y="458" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">8 candidate positive scales; 1 common scale</text>
+<path d="M500,372 L500,386 L500,386 L500,400" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,400 494,388 506,388" fill="#42536b"/>
+<rect x="170" y="505" width="660" height="77" rx="12" fill="#f1eaff" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="536" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Combine changes + restore order</text>
+<text x="500" y="563" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Input-dependent strength per quadraple</text>
+<path d="M500,477 L500,491 L500,491 L500,505" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,505 494,493 506,493" fill="#42536b"/>
+<rect x="170" y="610" width="660" height="52" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="641" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Add change to x for each role</text>
+<path d="M500,582 L500,596 L500,596 L500,610" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,610 494,598 506,598" fill="#42536b"/>
+<path d="M170,136 L30,136 L30,636 L170,636" fill="none" stroke="#42536b" stroke-width="2.5" stroke-dasharray="7 5"/>
+<polygon points="170,636 158,630 158,642" fill="#42536b"/>
+<rect x="70" y="692" width="400" height="52" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="270" y="723" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Shared projection + scales</text>
+<rect x="530" y="692" width="400" height="77" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="730" y="723" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Small Q/K/V branches</text>
+<text x="730" y="750" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Same adjusted inputs</text>
+<path d="M500,662 L500,677 L270,677 L270,692" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="270,692 264,680 276,680" fill="#42536b"/>
+<path d="M500,662 L500,677 L730,677 L730,692" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="730,692 724,680 736,680" fill="#42536b"/>
+<rect x="170" y="799" width="660" height="52" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="830" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Add by role</text>
+<path d="M270,744 L270,771.5 L500,771.5 L500,799" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,799 494,787 506,787" fill="#42536b"/>
+<path d="M730,769 L730,784 L500,784 L500,799" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,799 494,787 506,787" fill="#42536b"/>
+<rect x="170" y="881" width="660" height="52" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="912" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Attention (Q, K, V)</text>
+<path d="M500,851 L500,866 L500,866 L500,881" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,881 494,869 506,869" fill="#42536b"/>
+<rect x="170" y="961" width="660" height="52" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="992" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Output projection</text>
+<path d="M500,933 L500,947 L500,947 L500,961" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,961 494,949 506,949" fill="#42536b"/>
+<text x="500" y="1051" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="normal" fill="#526377">Encoder shown. Cross: small branches. Decoder self: shared.</text>
+<text x="500" y="1078" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="normal" fill="#526377">Form + scale preserve analogy within each quadraple.</text>
+</svg>
