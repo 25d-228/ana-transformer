@@ -4,7 +4,7 @@ Compact Transformers with shared attention projections and ordered numerical
 analogy. Sharing the Q/K/V projection saves parameters; the analogy modules
 add small transformations to recover translation performance.
 
-[Results](results/table.md) · [English notebook](notebooks/ana_transformer_demo.ipynb) ·
+[Results](results/table.md) · [Notebook](notebooks/ana_transformer_demo.ipynb) ·
 [Models and reproduction](docs/reproduction.md)
 
 ## Installation
@@ -78,10 +78,10 @@ for each fresh run.
 
 ## Notebook
 
-The [English walkthrough](notebooks/ana_transformer_demo.ipynb) starts with a
+The [notebook](notebooks/ana_transformer_demo.ipynb) starts with a
 4×4 permutation matrix and numerical analogy, then follows Adaptive ordered
 analogy from positive, ordered quadraples to translation.
-The [CPU run with saved outputs](notebooks/ana_transformer_demo_cpu.ipynb)
+The [Prerun notebook (CPU)](notebooks/ana_transformer_demo_prerun.ipynb)
 can be read without running the code.
 
 Install the optional notebook tools with **uv**:
@@ -100,11 +100,12 @@ For a Linux NVIDIA GPU, replace `cpu` with `cuda`. Then open the notebook with
 the project's Python kernel:
 
 ```bash
-python -m jupyterlab notebooks/ana_transformer_demo.ipynb
+jupyter notebook notebooks/ana_transformer_demo.ipynb
 ```
 
-Set `DEVICE = "cpu"` in the notebook when using CPU. Full training is shown
-as a command at the end; running all cells performs only the short demo.
+The notebook uses `DEVICE = "cpu"` by default. For an NVIDIA GPU, set
+`DEVICE = "cuda"`. Full training appears as a command at the end.
+**Run All** executes only the short training run.
 
 ## Models
 
