@@ -78,8 +78,11 @@ for each fresh run.
 
 ## Notebook
 
-The [English walkthrough](notebooks/ana_transformer_demo.ipynb) prepares data,
-explains the model, runs short training, and translates a sentence.
+The [English walkthrough](notebooks/ana_transformer_demo.ipynb) starts with a
+4×4 permutation matrix and numerical analogy, then follows Adaptive ordered
+analogy from positive, ordered quadraples to translation.
+The [CPU run with saved outputs](notebooks/ana_transformer_demo_cpu.ipynb)
+can be read without running the code.
 
 Install the optional notebook tools with **uv**:
 
@@ -166,7 +169,8 @@ Start with [models/factory.py](src/anatransformer/models/factory.py) for model
 definitions, [tasks.py](src/anatransformer/tasks.py) for task settings, and
 [train.py](src/anatransformer/train.py) for optimization and resume.
 [analogy.py](src/anatransformer/models/analogy.py) implements positive grouping
-and ordered transformations. Editable diagrams are in [diagrams/](diagrams/).
+and ordered transformations. Model diagrams are available as
+[PNG](diagrams/png/) and editable [SVG](diagrams/svg/).
 
 `python -m anatransformer` also accepts all CLI commands. Use `--help` to see
 options. Tables and diagrams can be regenerated with the scripts in

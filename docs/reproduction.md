@@ -11,20 +11,20 @@ sinusoidal positions, and task-specific training recipes.
 
 | Model | Projection design | Diagram |
 |---|---|---|
-| Original Transformer | Independent dense Q, K, and V projections. | [PNG](../diagrams/transformer.png) |
-| Transformer with one projection | Shared dense projection with separate channel scales. | [PNG](../diagrams/shared_projection.png) |
-| Local (all attention) | Token-dependent mixtures of eight local forms at every attention site. | [PNG](../diagrams/local_all_attention.png) |
-| Full permutation | Static learned K/V Beneš permutations and local mixing in encoder attention. | [PNG](../diagrams/full_permutation.png) |
-| Ordered analogy | Ordered transformations after projection and a small nonlinear combination. | [PNG](../diagrams/ordered_analogy.png) |
-| Ordered low-rank (without analogy) | Shared projection with ordinary compact Q/K/V branches. | [PNG](../diagrams/ordered_low_rank.png) |
-| Ordered analogy (before projection) | Ordered transformations adjust each role's input before projection. | [PNG](../diagrams/ordered_analogy_before.png) |
-| Adaptive ordered analogy | Before-projection transformations with local strength and per-form scales. | [PNG](../diagrams/adaptive_ordered_analogy.png) |
+| Original Transformer | Independent dense Q, K, and V projections. | [PNG](../diagrams/png/transformer.png) |
+| Transformer with one projection | Shared dense projection with separate channel scales. | [PNG](../diagrams/png/shared_projection.png) |
+| Local (all attention) | Token-dependent mixtures of eight local forms at every attention site. | [PNG](../diagrams/png/local_all_attention.png) |
+| Full permutation | Static learned K/V Beneš permutations and local mixing in encoder attention. | [PNG](../diagrams/png/full_permutation.png) |
+| Ordered analogy | Ordered transformations after projection and a small nonlinear combination. | [PNG](../diagrams/png/ordered_analogy.png) |
+| Ordered low-rank (without analogy) | Shared projection with ordinary compact Q/K/V branches. | [PNG](../diagrams/png/ordered_low_rank.png) |
+| Ordered analogy (before projection) | Ordered transformations adjust each role's input before projection. | [PNG](../diagrams/png/ordered_analogy_before.png) |
+| Adaptive ordered analogy | Before-projection transformations with local strength and per-form scales. | [PNG](../diagrams/png/adaptive_ordered_analogy.png) |
 
 The last four models use branch width `d_model / 8` in encoder self-attention
 and decoder cross-attention. Ordered transformations occur in encoder
 self-attention; cross-attention uses ordinary branches. Decoder self-attention
 uses the shared projection with channel scales. The low-rank control has no
-sorting or analogy operation. Editable SVGs accompany the PNGs.
+sorting or analogy operation. Editable SVGs are in [diagrams/svg/](../diagrams/svg/).
 
 ### Ordered transformations
 

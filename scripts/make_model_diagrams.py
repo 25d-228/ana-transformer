@@ -1,4 +1,4 @@
-"""Draw short model diagrams as SVGs and PNGs using Python and ImageMagick."""
+"""Write short model diagrams to svg/ and png/ using Python and ImageMagick."""
 
 from __future__ import annotations
 
@@ -378,13 +378,17 @@ def main():
     parser.add_argument("--out", type=Path, default=OUTPUT)
     parser.add_argument("--svg-only", action="store_true")
     args = parser.parse_args()
-    args.out.mkdir(parents=True, exist_ok=True)
+    svg_dir = args.out / "svg"
+    png_dir = args.out / "png"
     converter = shutil.which("magick") or shutil.which("convert")
     if converter is None and not args.svg_only:
         parser.error("Install ImageMagick or use --svg-only")
+    svg_dir.mkdir(parents=True, exist_ok=True)
+    if not args.svg_only:
+        png_dir.mkdir(parents=True, exist_ok=True)
     for name, factory in MODELS:
         diagram, height = factory()
-        path = args.out / f"{name}.svg"
+        path = svg_dir / f"{name}.svg"
         diagram.save(path, height)
         if not args.svg_only:
             subprocess.run(
@@ -393,7 +397,7 @@ def main():
                     "-background",
                     "white",
                     str(path),
-                    str(path.with_suffix(".png")),
+                    str(png_dir / f"{name}.png"),
                 ],
                 check=True,
             )
