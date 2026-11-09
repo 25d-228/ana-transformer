@@ -1,0 +1,2403 @@
+{
+  "uncertainty": {
+    "level": 0.95,
+    "resamples": 1000,
+    "display": "score plus/minus half the bootstrap interval width",
+    "what_varies": "evaluation examples"
+  },
+  "models": [
+    {
+      "name": "transformer",
+      "label": "Original Transformer",
+      "cells": {
+        "multi30k_en_de": {
+          "parameters": 2605568,
+          "score": 39.89483419597907,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 39.89483419597907,
+            "low": 38.11604503420819,
+            "high": 41.47150532854964,
+            "n": 1000,
+            "half_width": 1.677730147170724,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 20000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "multi30k_en_fr": {
+          "parameters": 2605568,
+          "score": 60.63833243293366,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 60.63833243293366,
+            "low": 58.967044936424884,
+            "high": 62.329294942295256,
+            "n": 1000,
+            "half_width": 1.681125002935186,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 20000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "multi30k_en_cs": {
+          "parameters": 2605568,
+          "score": 32.93420838185786,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 32.93420838185786,
+            "low": 31.251018272347125,
+            "high": 34.717035820812384,
+            "n": 1000,
+            "half_width": 1.73300877423263,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 20000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "cogs": {
+          "parameters": 8844800,
+          "score": 79.4047619047619,
+          "metric": "Exact match (%)",
+          "split": "gen",
+          "interval": {
+            "score": 79.4047619047619,
+            "low": 78.88095238095238,
+            "high": 79.95238095238095,
+            "n": 21000,
+            "half_width": 0.5357142857142847,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 128,
+            "learning_rate": 0.0001,
+            "warmup_steps": 0,
+            "schedule": "constant",
+            "selection": "final",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.999
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 32,
+            "dev_bleu_every": 0
+          },
+          "architecture": {
+            "vocab_size": 835,
+            "d_model": 512,
+            "n_heads": 8,
+            "d_ff": 512,
+            "n_encoder_layers": 2,
+            "n_decoder_layers": 2,
+            "dropout": 0.1,
+            "label_smoothing": 0.0,
+            "max_positions": 640,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.12.13",
+            "torch": "2.5.1+cu121",
+            "numpy": "2.4.6",
+            "sentencepiece": "0.2.2",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "iwslt14_de_en": {
+          "parameters": 36665344,
+          "score": 33.57391505208046,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 33.57391505208046,
+            "low": 33.07209091556008,
+            "high": 34.05645530833225,
+            "n": 6750,
+            "half_width": 0.4921821963860822,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 160,
+            "learning_rate": 0.0005,
+            "warmup_steps": 4000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0.0001,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 32,
+            "dev_bleu_every": 5000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 512,
+            "n_heads": 4,
+            "d_ff": 1024,
+            "n_encoder_layers": 6,
+            "n_decoder_layers": 6,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.11.15",
+            "torch": "2.11.0+cu128",
+            "numpy": "2.4.6",
+            "sentencepiece": "0.2.1",
+            "sacrebleu": "2.6.0"
+          }
+        }
+      }
+    },
+    {
+      "name": "shared_projection",
+      "label": "Transformer with one projection",
+      "cells": {
+        "multi30k_en_de": {
+          "parameters": 2213888,
+          "score": 38.54697410727035,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 38.54697410727035,
+            "low": 36.87500856503264,
+            "high": 40.18722728728331,
+            "n": 1000,
+            "half_width": 1.6561093611253348,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 19000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "multi30k_en_fr": {
+          "parameters": 2213888,
+          "score": 57.42405629703023,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 57.42405629703023,
+            "low": 55.74890713751332,
+            "high": 59.13308217880285,
+            "n": 1000,
+            "half_width": 1.6920875206447654,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 13000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "multi30k_en_cs": {
+          "parameters": 2213888,
+          "score": 31.21842322503266,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 31.21842322503266,
+            "low": 29.69890841148608,
+            "high": 32.991171014435025,
+            "n": 1000,
+            "half_width": 1.6461313014744725,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 13000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "cogs": {
+          "parameters": 5702144,
+          "score": 78.83333333333333,
+          "metric": "Exact match (%)",
+          "split": "gen",
+          "interval": {
+            "score": 78.83333333333333,
+            "low": 78.32380952380953,
+            "high": 79.35714285714286,
+            "n": 21000,
+            "half_width": 0.5166666666666657,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 128,
+            "learning_rate": 0.0001,
+            "warmup_steps": 0,
+            "schedule": "constant",
+            "selection": "final",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.999
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 32,
+            "dev_bleu_every": 0
+          },
+          "architecture": {
+            "vocab_size": 835,
+            "d_model": 512,
+            "n_heads": 8,
+            "d_ff": 512,
+            "n_encoder_layers": 2,
+            "n_decoder_layers": 2,
+            "dropout": 0.1,
+            "label_smoothing": 0.0,
+            "max_positions": 640,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.12.13",
+            "torch": "2.5.1+cu121",
+            "numpy": "2.4.6",
+            "sentencepiece": "0.2.2",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "iwslt14_de_en": {
+          "parameters": 27237376,
+          "score": 31.552694000063486,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 31.552694000063486,
+            "low": 31.058859787507025,
+            "high": 32.06131217163366,
+            "n": 6750,
+            "half_width": 0.5012261920633172,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 160,
+            "learning_rate": 0.0005,
+            "warmup_steps": 4000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0.0001,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 32,
+            "dev_bleu_every": 5000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 512,
+            "n_heads": 4,
+            "d_ff": 1024,
+            "n_encoder_layers": 6,
+            "n_decoder_layers": 6,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.11.15",
+            "torch": "2.11.0+cu128",
+            "numpy": "2.4.6",
+            "sentencepiece": "0.2.1",
+            "sacrebleu": "2.6.0"
+          }
+        }
+      }
+    },
+    {
+      "name": "local_all_attention",
+      "label": "Local (all attention)",
+      "cells": {
+        "multi30k_en_de": {
+          "parameters": 2255720,
+          "score": 38.82842284002054,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 38.82842284002054,
+            "low": 37.05567695481113,
+            "high": 40.46005003022471,
+            "n": 1000,
+            "half_width": 1.7021865377067869,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 20000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "multi30k_en_fr": {
+          "parameters": 2255720,
+          "score": 58.01121145504097,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 58.01121145504097,
+            "low": 56.41581047442363,
+            "high": 59.63186001690376,
+            "n": 1000,
+            "half_width": 1.6080247712400642,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 19000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "multi30k_en_cs": {
+          "parameters": 2255720,
+          "score": 31.61698791805697,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 31.61698791805697,
+            "low": 29.94996974873997,
+            "high": 33.35273009427087,
+            "n": 1000,
+            "half_width": 1.7013801727654485,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 13000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "cogs": {
+          "parameters": 5785268,
+          "score": 82.30952380952381,
+          "metric": "Exact match (%)",
+          "split": "gen",
+          "interval": {
+            "score": 82.30952380952381,
+            "low": 81.81904761904762,
+            "high": 82.82857142857142,
+            "n": 21000,
+            "half_width": 0.5047619047618994,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 128,
+            "learning_rate": 0.0001,
+            "warmup_steps": 0,
+            "schedule": "constant",
+            "selection": "final",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.999
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 32,
+            "dev_bleu_every": 0
+          },
+          "architecture": {
+            "vocab_size": 835,
+            "d_model": 512,
+            "n_heads": 8,
+            "d_ff": 512,
+            "n_encoder_layers": 2,
+            "n_decoder_layers": 2,
+            "dropout": 0.1,
+            "label_smoothing": 0.0,
+            "max_positions": 640,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.12.13",
+            "torch": "2.5.1+cu121",
+            "numpy": "2.4.6",
+            "sentencepiece": "0.2.2",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "iwslt14_de_en": {
+          "parameters": 27486748,
+          "score": 32.12103564805214,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 32.12103564805214,
+            "low": 31.641767546651817,
+            "high": 32.61436698569582,
+            "n": 6750,
+            "half_width": 0.486299719522,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 160,
+            "learning_rate": 0.0005,
+            "warmup_steps": 4000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0.0001,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 32,
+            "dev_bleu_every": 5000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 512,
+            "n_heads": 4,
+            "d_ff": 1024,
+            "n_encoder_layers": 6,
+            "n_decoder_layers": 6,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.11.15",
+            "torch": "2.11.0+cu128",
+            "numpy": "2.4.6",
+            "sentencepiece": "0.2.1",
+            "sacrebleu": "2.6.0"
+          }
+        }
+      }
+    },
+    {
+      "name": "full_permutation",
+      "label": "Full permutation",
+      "cells": {
+        "multi30k_en_de": {
+          "parameters": 2232940,
+          "score": 38.873811103527295,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 38.873811103527295,
+            "low": 37.25763646077422,
+            "high": 40.463571969534335,
+            "half_width": 1.6029677543800567,
+            "n": 1000
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_loss",
+            "weight_decay": 0.0,
+            "max_grad_norm": 1.0,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 44,
+            "decode_batch_size": 32,
+            "beam_size": 5,
+            "microbatch": 256,
+            "dev_bleu_every": 0
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 19000,
+          "software": {
+            "python": "3.12.13",
+            "torch": "2.5.1+cu121"
+          }
+        },
+        "multi30k_en_fr": {
+          "parameters": 2232940,
+          "score": 57.73771853857794,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 57.73771853857794,
+            "low": 55.951235634659646,
+            "high": 59.34817278402257,
+            "n": 1000,
+            "half_width": 1.6984685746814634,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 256,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 18000,
+          "software": {
+            "python": "3.11.15",
+            "torch": "2.11.0+cu128",
+            "numpy": "2.4.6",
+            "sentencepiece": "0.2.1",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "multi30k_en_cs": {
+          "parameters": 2232940,
+          "score": 31.04362978222146,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 31.04362978222146,
+            "low": 29.476872377021344,
+            "high": 32.68803108496148,
+            "n": 1000,
+            "half_width": 1.605579353970068,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 256,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 20000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "cogs": {
+          "parameters": 5744182,
+          "score": 76.04285714285714,
+          "metric": "Exact match (%)",
+          "split": "gen",
+          "interval": {
+            "score": 76.04285714285714,
+            "low": 75.5047619047619,
+            "high": 76.6,
+            "half_width": 0.5476190476190439,
+            "n": 21000
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 128,
+            "learning_rate": 0.0001,
+            "warmup_steps": 0,
+            "schedule": "constant",
+            "selection": "final",
+            "weight_decay": 0.0,
+            "max_grad_norm": 1.0,
+            "adam_betas": [
+              0.9,
+              0.999
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 32,
+            "beam_size": 5,
+            "microbatch": 128,
+            "dev_bleu_every": 0
+          },
+          "architecture": {
+            "vocab_size": 835,
+            "d_model": 512,
+            "n_heads": 8,
+            "d_ff": 512,
+            "n_encoder_layers": 2,
+            "n_decoder_layers": 2,
+            "dropout": 0.1,
+            "label_smoothing": 0.0,
+            "max_positions": 640,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.11.15",
+            "torch": "2.11.0+cu128"
+          }
+        },
+        "iwslt14_de_en": {
+          "parameters": 27363490,
+          "score": 32.213973715709685,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 32.213973715709685,
+            "low": 31.708892543734734,
+            "high": 32.70533132465018,
+            "n": 6750,
+            "half_width": 0.4982193904577237
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 160,
+            "learning_rate": 0.0005,
+            "warmup_steps": 4000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_loss",
+            "weight_decay": 0.0001,
+            "max_grad_norm": 1.0,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 32,
+            "beam_size": 5,
+            "microbatch": 160,
+            "dev_bleu_every": 0
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 512,
+            "n_heads": 4,
+            "d_ff": 1024,
+            "n_encoder_layers": 6,
+            "n_decoder_layers": 6,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.12.13",
+            "torch": "2.5.1+cu121"
+          }
+        }
+      }
+    },
+    {
+      "name": "ordered_analogy",
+      "label": "Ordered analogy",
+      "cells": {
+        "multi30k_en_de": {
+          "parameters": 2329616,
+          "score": 39.69011579541261,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 39.69011579541261,
+            "low": 37.94687617770893,
+            "high": 41.27203649108352,
+            "n": 1000,
+            "half_width": 1.6625801566872944,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 19000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "multi30k_en_fr": {
+          "parameters": 2329616,
+          "score": 59.48774818778855,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 59.48774818778855,
+            "low": 57.84779783734134,
+            "high": 61.20620732727349,
+            "n": 1000,
+            "half_width": 1.679204744966075,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 19000,
+          "software": {
+            "python": "3.12.13",
+            "torch": "2.5.1+cu121",
+            "numpy": "2.4.6",
+            "sentencepiece": "0.2.2",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "multi30k_en_cs": {
+          "parameters": 2329616,
+          "score": 32.07462263449928,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 32.07462263449928,
+            "low": 30.5040326594148,
+            "high": 33.832591366262015,
+            "n": 1000,
+            "half_width": 1.6642793534236073,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 19000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "cogs": {
+          "parameters": 6522776,
+          "score": 75.34761904761905,
+          "metric": "Exact match (%)",
+          "split": "gen",
+          "interval": {
+            "score": 75.34761904761905,
+            "low": 74.76666666666667,
+            "high": 75.91904761904762,
+            "n": 21000,
+            "half_width": 0.5761904761904759,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 128,
+            "learning_rate": 0.0001,
+            "warmup_steps": 0,
+            "schedule": "constant",
+            "selection": "final",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.999
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 32,
+            "dev_bleu_every": 0
+          },
+          "architecture": {
+            "vocab_size": 835,
+            "d_model": 512,
+            "n_heads": 8,
+            "d_ff": 512,
+            "n_encoder_layers": 2,
+            "n_decoder_layers": 2,
+            "dropout": 0.1,
+            "label_smoothing": 0.0,
+            "max_positions": 640,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.12.13",
+            "torch": "2.5.1+cu121",
+            "numpy": "2.4.6",
+            "sentencepiece": "0.2.2",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "iwslt14_de_en": {
+          "parameters": 29699272,
+          "score": 32.99156944074465,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 32.99156944074465,
+            "low": 32.513248341430334,
+            "high": 33.534655033638316,
+            "n": 6750,
+            "half_width": 0.5107033461039912,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 160,
+            "learning_rate": 0.0005,
+            "warmup_steps": 4000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0.0001,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 20,
+            "dev_bleu_every": 5000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 512,
+            "n_heads": 4,
+            "d_ff": 1024,
+            "n_encoder_layers": 6,
+            "n_decoder_layers": 6,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        }
+      }
+    },
+    {
+      "name": "ordered_low_rank",
+      "label": "Ordered low-rank (without analogy)",
+      "cells": {
+        "multi30k_en_de": {
+          "parameters": 2312192,
+          "score": 38.87726826908864,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 38.87726826908864,
+            "low": 37.15250164146681,
+            "high": 40.541907234791694,
+            "n": 1000,
+            "half_width": 1.6947027966624404,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 15000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "multi30k_en_fr": {
+          "parameters": 2312192,
+          "score": 58.696483843754656,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 58.696483843754656,
+            "low": 57.02473624945365,
+            "high": 60.34603767548858,
+            "n": 1000,
+            "half_width": 1.6606507130174641,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 16000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "multi30k_en_cs": {
+          "parameters": 2312192,
+          "score": 31.737878886877017,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 31.737878886877017,
+            "low": 30.102006213444202,
+            "high": 33.63116501014073,
+            "n": 1000,
+            "half_width": 1.7645793983482623,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 20000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "cogs": {
+          "parameters": 6488576,
+          "score": 78.57142857142857,
+          "metric": "Exact match (%)",
+          "split": "gen",
+          "interval": {
+            "score": 78.57142857142857,
+            "low": 78.04285714285714,
+            "high": 79.08095238095238,
+            "n": 21000,
+            "half_width": 0.519047619047619,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 128,
+            "learning_rate": 0.0001,
+            "warmup_steps": 0,
+            "schedule": "constant",
+            "selection": "final",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.999
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 32,
+            "dev_bleu_every": 0
+          },
+          "architecture": {
+            "vocab_size": 835,
+            "d_model": 512,
+            "n_heads": 8,
+            "d_ff": 512,
+            "n_encoder_layers": 2,
+            "n_decoder_layers": 2,
+            "dropout": 0.1,
+            "label_smoothing": 0.0,
+            "max_positions": 640,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.12.13",
+            "torch": "2.5.1+cu121",
+            "numpy": "2.4.6",
+            "sentencepiece": "0.2.2",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "iwslt14_de_en": {
+          "parameters": 29596672,
+          "score": 32.872501460562724,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 32.872501460562724,
+            "low": 32.382216709587865,
+            "high": 33.35944608655828,
+            "n": 6750,
+            "half_width": 0.4886146884852067,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 160,
+            "learning_rate": 0.0005,
+            "warmup_steps": 4000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0.0001,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 32,
+            "dev_bleu_every": 5000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 512,
+            "n_heads": 4,
+            "d_ff": 1024,
+            "n_encoder_layers": 6,
+            "n_decoder_layers": 6,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.11.15",
+            "torch": "2.11.0+cu128",
+            "numpy": "2.4.6",
+            "sentencepiece": "0.2.1",
+            "sacrebleu": "2.6.0"
+          }
+        }
+      }
+    },
+    {
+      "name": "ordered_analogy_before",
+      "label": "Ordered analogy (before projection)",
+      "cells": {
+        "multi30k_en_de": {
+          "parameters": 2328464,
+          "score": 39.293272362793964,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 39.293272362793964,
+            "low": 37.60679242456896,
+            "high": 40.916264169383865,
+            "n": 1000,
+            "half_width": 1.6547358724074535,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 18000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "multi30k_en_fr": {
+          "parameters": 2328464,
+          "score": 59.01989601044758,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 59.01989601044758,
+            "low": 57.381183918461396,
+            "high": 60.65491772749587,
+            "n": 1000,
+            "half_width": 1.6368669045172375,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 19000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "multi30k_en_cs": {
+          "parameters": 2328464,
+          "score": 31.93144305372641,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 31.93144305372641,
+            "low": 30.348044200285315,
+            "high": 33.75658198562358,
+            "n": 1000,
+            "half_width": 1.704268892669134,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 15000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "cogs": {
+          "parameters": 6522200,
+          "score": 76.12380952380953,
+          "metric": "Exact match (%)",
+          "split": "gen",
+          "interval": {
+            "score": 76.12380952380953,
+            "low": 75.55238095238096,
+            "high": 76.68571428571428,
+            "n": 21000,
+            "half_width": 0.5666666666666629,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 128,
+            "learning_rate": 0.0001,
+            "warmup_steps": 0,
+            "schedule": "constant",
+            "selection": "final",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.999
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 32,
+            "dev_bleu_every": 0
+          },
+          "architecture": {
+            "vocab_size": 835,
+            "d_model": 512,
+            "n_heads": 8,
+            "d_ff": 512,
+            "n_encoder_layers": 2,
+            "n_decoder_layers": 2,
+            "dropout": 0.1,
+            "label_smoothing": 0.0,
+            "max_positions": 640,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.12.13",
+            "torch": "2.5.1+cu121",
+            "numpy": "2.4.6",
+            "sentencepiece": "0.2.2",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "iwslt14_de_en": {
+          "parameters": 29697544,
+          "score": 32.77689882901409,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 32.77689882901409,
+            "low": 32.28213414940649,
+            "high": 33.28841026353611,
+            "n": 6750,
+            "half_width": 0.5031380570648096,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 160,
+            "learning_rate": 0.0005,
+            "warmup_steps": 4000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0.0001,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 32,
+            "dev_bleu_every": 5000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 512,
+            "n_heads": 4,
+            "d_ff": 1024,
+            "n_encoder_layers": 6,
+            "n_decoder_layers": 6,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.11.15",
+            "torch": "2.11.0+cu128",
+            "numpy": "2.4.6",
+            "sentencepiece": "0.2.1",
+            "sacrebleu": "2.6.0"
+          }
+        }
+      }
+    },
+    {
+      "name": "adaptive_ordered_analogy",
+      "label": "Adaptive ordered analogy",
+      "cells": {
+        "multi30k_en_de": {
+          "parameters": 2328932,
+          "score": 39.900037875361996,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 39.900037875361996,
+            "low": 38.24522014447102,
+            "high": 41.525290641747866,
+            "n": 1000,
+            "half_width": 1.6400352486384229,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 19000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "multi30k_en_fr": {
+          "parameters": 2328932,
+          "score": 59.6241875369576,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 59.6241875369576,
+            "low": 57.86467679045083,
+            "high": 61.25173802091373,
+            "n": 1000,
+            "half_width": 1.6935306152314489,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 19000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "multi30k_en_cs": {
+          "parameters": 2328932,
+          "score": 32.02675113497334,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 32.02675113497334,
+            "low": 30.43547007443261,
+            "high": 33.76503019789962,
+            "n": 1000,
+            "half_width": 1.664780061733504,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 20000,
+            "batch_size": 256,
+            "learning_rate": 0.005,
+            "warmup_steps": 2000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 64,
+            "dev_bleu_every": 1000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 128,
+            "n_heads": 4,
+            "d_ff": 256,
+            "n_encoder_layers": 4,
+            "n_decoder_layers": 4,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 19000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "cogs": {
+          "parameters": 6522434,
+          "score": 76.03333333333333,
+          "metric": "Exact match (%)",
+          "split": "gen",
+          "interval": {
+            "score": 76.03333333333333,
+            "low": 75.51904761904763,
+            "high": 76.61428571428571,
+            "n": 21000,
+            "half_width": 0.5476190476190439,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 128,
+            "learning_rate": 0.0001,
+            "warmup_steps": 0,
+            "schedule": "constant",
+            "selection": "final",
+            "weight_decay": 0,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.999
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 32,
+            "dev_bleu_every": 0
+          },
+          "architecture": {
+            "vocab_size": 835,
+            "d_model": 512,
+            "n_heads": 8,
+            "d_ff": 512,
+            "n_encoder_layers": 2,
+            "n_decoder_layers": 2,
+            "dropout": 0.1,
+            "label_smoothing": 0.0,
+            "max_positions": 640,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        },
+        "iwslt14_de_en": {
+          "parameters": 29698246,
+          "score": 32.904854545582815,
+          "metric": "BLEU",
+          "split": "test",
+          "interval": {
+            "score": 32.904854545582815,
+            "low": 32.40608043683561,
+            "high": 33.41589645115814,
+            "n": 6750,
+            "half_width": 0.5049080071612657,
+            "resamples": 1000,
+            "level": 0.95
+          },
+          "training": {
+            "max_steps": 50000,
+            "batch_size": 160,
+            "learning_rate": 0.0005,
+            "warmup_steps": 4000,
+            "schedule": "inverse_sqrt",
+            "selection": "best_dev_bleu",
+            "weight_decay": 0.0001,
+            "max_grad_norm": 1,
+            "adam_betas": [
+              0.9,
+              0.98
+            ],
+            "adam_eps": 1e-09,
+            "eval_every": 1000,
+            "seed": 42,
+            "decode_batch_size": 16,
+            "beam_size": 5,
+            "microbatch": 20,
+            "dev_bleu_every": 5000
+          },
+          "architecture": {
+            "vocab_size": 10000,
+            "d_model": 512,
+            "n_heads": 4,
+            "d_ff": 1024,
+            "n_encoder_layers": 6,
+            "n_decoder_layers": 6,
+            "dropout": 0.3,
+            "label_smoothing": 0.1,
+            "max_positions": 256,
+            "pad_id": 0,
+            "bos_id": 1,
+            "eos_id": 2,
+            "unk_id": 3
+          },
+          "scored_step": 50000,
+          "software": {
+            "python": "3.12.12",
+            "torch": "2.5.1+cu118",
+            "numpy": "1.26.4",
+            "sentencepiece": "0.2.0",
+            "sacrebleu": "2.6.0"
+          }
+        }
+      }
+    }
+  ]
+}

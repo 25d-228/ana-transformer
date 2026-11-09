@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1040" viewBox="0 0 1000 1040">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="500" y="42" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#172333">Transformer with one projection</text>
+<text x="500" y="79" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#526377">One large projection, then three small role scalings</text>
+<rect x="170" y="122" width="660" height="89" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="152" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">Token features x</text>
+<text x="500" y="184" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Input to one encoder attention block.</text>
+<rect x="170" y="245" width="660" height="89" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="275" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">One shared projection W_s</text>
+<text x="500" y="307" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Projected features z</text>
+<path d="M500,211 L500,228 L500,228 L500,245" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,245 493,232 507,232" fill="#42536b"/>
+<rect x="45" y="372" width="270" height="115" rx="12" fill="#e8efff" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="180" y="402" text-anchor="middle" font-family="DejaVu Sans" font-size="20" font-weight="bold" fill="#172333">Q channel scaling</text>
+<text x="180" y="434" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Private learned scale</text>
+<text x="180" y="460" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">vector</text>
+<path d="M500,334 L500,353 L180,353 L180,372" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="180,372 173,359 187,359" fill="#42536b"/>
+<rect x="365" y="372" width="270" height="115" rx="12" fill="#e8efff" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="402" text-anchor="middle" font-family="DejaVu Sans" font-size="20" font-weight="bold" fill="#172333">K channel scaling</text>
+<text x="500" y="434" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Private learned scale</text>
+<text x="500" y="460" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">vector</text>
+<path d="M500,334 L500,353 L500,353 L500,372" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,372 493,359 507,359" fill="#42536b"/>
+<rect x="685" y="372" width="270" height="115" rx="12" fill="#e8efff" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="820" y="402" text-anchor="middle" font-family="DejaVu Sans" font-size="20" font-weight="bold" fill="#172333">V channel scaling</text>
+<text x="820" y="434" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Private learned scale</text>
+<text x="820" y="460" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">vector</text>
+<path d="M500,334 L500,353 L820,353 L820,372" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="820,372 813,359 827,359" fill="#42536b"/>
+<rect x="170" y="523" width="660" height="55" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="553" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">Three role-specific streams</text>
+<path d="M180,487 L180,505 L500,505 L500,523" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,523 493,510 507,510" fill="#42536b"/>
+<path d="M500,487 L500,505 L500,505 L500,523" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,523 493,510 507,510" fill="#42536b"/>
+<path d="M820,487 L820,505 L500,505 L500,523" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,523 493,510 507,510" fill="#42536b"/>
+<rect x="80" y="614" width="220" height="55" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="190" y="644" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">Q</text>
+<path d="M500,578 L500,596 L190,596 L190,614" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="190,614 183,601 197,601" fill="#42536b"/>
+<rect x="390" y="614" width="220" height="55" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="644" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">K</text>
+<path d="M500,578 L500,596 L500,596 L500,614" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,614 493,601 507,601" fill="#42536b"/>
+<rect x="700" y="614" width="220" height="55" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="810" y="644" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">V</text>
+<path d="M500,578 L500,596 L810,596 L810,614" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="810,614 803,601 817,601" fill="#42536b"/>
+<rect x="170" y="707" width="660" height="89" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="737" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">Ordinary multi-head attention</text>
+<text x="500" y="769" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Q and K give attention weights; those weights combine V.</text>
+<path d="M190,669 L190,688 L500,688 L500,707" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,707 493,694 507,694" fill="#42536b"/>
+<path d="M500,669 L500,688 L500,688 L500,707" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,707 493,694 507,694" fill="#42536b"/>
+<path d="M810,669 L810,688 L500,688 L500,707" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,707 493,694 507,694" fill="#42536b"/>
+<rect x="170" y="830" width="660" height="55" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="860" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">Output projection W_O</text>
+<path d="M500,796 L500,813 L500,813 L500,830" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,830 493,817 507,817" fill="#42536b"/>
+<text x="500" y="932" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="normal" fill="#526377">This pattern is used at every attention site.</text>
+<text x="500" y="966" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="normal" fill="#526377">W_s is evaluated once per distinct input stream; its weights are shared.</text>
+<text x="500" y="1005" text-anchor="middle" font-family="DejaVu Sans" font-size="15" font-weight="normal" fill="#526377">Embedding, normalization, residual connections and FFNs are omitted.</text>
+</svg>

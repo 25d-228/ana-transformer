@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ana-transformer"
+version = "0.1.0"
+description = "Compact Transformers with ordered numerical analogy"
+requires-python = ">=3.11,<3.13"
+readme = "README.md"
+dependencies = [
+    "numpy==1.26.4",
+    "sentencepiece==0.2.0",
+    "sacrebleu==2.6.0",
+]
+
+[project.optional-dependencies]
+cuda = ["torch==2.5.1"]
+cpu = ["torch==2.5.1"]
+
+[project.scripts]
+ana-transformer = "anatransformer.cli:main"
+
+[dependency-groups]
+dev = ["ruff>=0.6"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+anatransformer = ["*.json", "*.md"]
+
+[tool.uv]
+conflicts = [[{ extra = "cuda" }, { extra = "cpu" }]]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cu118", extra = "cuda" },
+    { index = "pytorch-cpu", extra = "cpu" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cu118"
+url = "https://download.pytorch.org/whl/cu118"
+explicit = true
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
+
+[tool.ruff]
+line-length = 88
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B"]

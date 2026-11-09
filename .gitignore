@@ -1,0 +1,35 @@
+# Local Python environment and bytecode
+/.venv/
+__pycache__/
+*.py[cod]
+
+# Build products and development caches
+*.egg-info/
+/.ruff_cache/
+/build/
+/dist/
+
+# Downloaded datasets and generated experiment outputs
+# The default dataset cache is outside this repository.
+/data/
+/datasets/
+/runs/
+/checkpoints/
+/outputs/
+*.log
+
+# Model weights, optimizer states, and trained tokenizers
+*.pt
+*.pth
+*.ckpt
+*.model
+*.vocab
+
+# Downloaded archives and local settings
+*.tar.gz
+*.zip
+.env
+.env.*
+.DS_Store
+
+# Keep uv.lock, recorded results/, source code, and figures/ in Git.

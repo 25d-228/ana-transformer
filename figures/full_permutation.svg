@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="1290" viewBox="0 0 1000 1290">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="500" y="42" text-anchor="middle" font-family="DejaVu Sans" font-size="28" font-weight="bold" fill="#172333">Full permutation</text>
+<text x="500" y="79" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#526377">Static full K/V permutations followed by token-dependent local mixing</text>
+<rect x="170" y="122" width="660" height="89" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="152" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">Token features x</text>
+<text x="500" y="184" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Input to one encoder attention block.</text>
+<rect x="170" y="245" width="660" height="89" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="275" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">One shared projection W_s</text>
+<text x="500" y="307" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Projected features z</text>
+<path d="M500,211 L500,228 L500,228 L500,245" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,245 493,232 507,232" fill="#42536b"/>
+<rect x="45" y="372" width="270" height="297" rx="12" fill="#e8efff" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="180" y="402" text-anchor="middle" font-family="DejaVu Sans" font-size="20" font-weight="bold" fill="#172333">Q path</text>
+<text x="180" y="434" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Keep the original</text>
+<text x="180" y="460" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">channel order.</text>
+<text x="180" y="486" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Group neighbouring</text>
+<text x="180" y="512" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">channels into fours.</text>
+<text x="180" y="538" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Predict a soft mixture</text>
+<text x="180" y="564" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">of the eight forms.</text>
+<text x="180" y="590" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Magnitude fixed at 1.</text>
+<text x="180" y="616" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Gate the local change;</text>
+<text x="180" y="642" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">apply channel scales.</text>
+<path d="M500,334 L500,353 L180,353 L180,372" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="180,372 173,359 187,359" fill="#42536b"/>
+<rect x="365" y="372" width="270" height="297" rx="12" fill="#e8efff" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="402" text-anchor="middle" font-family="DejaVu Sans" font-size="20" font-weight="bold" fill="#172333">K path</text>
+<text x="500" y="434" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Apply a private static</text>
+<text x="500" y="460" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Beneš permutation.</text>
+<text x="500" y="486" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Group neighbouring</text>
+<text x="500" y="512" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">channels into fours.</text>
+<text x="500" y="538" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Predict a soft mixture</text>
+<text x="500" y="564" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">of the eight forms.</text>
+<text x="500" y="590" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Magnitude fixed at 1.</text>
+<text x="500" y="616" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Gate the local change;</text>
+<text x="500" y="642" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">apply channel scales.</text>
+<path d="M500,334 L500,353 L500,353 L500,372" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,372 493,359 507,359" fill="#42536b"/>
+<rect x="685" y="372" width="270" height="297" rx="12" fill="#e8efff" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="820" y="402" text-anchor="middle" font-family="DejaVu Sans" font-size="20" font-weight="bold" fill="#172333">V path</text>
+<text x="820" y="434" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Apply a private static</text>
+<text x="820" y="460" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Beneš permutation.</text>
+<text x="820" y="486" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Group neighbouring</text>
+<text x="820" y="512" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">channels into fours.</text>
+<text x="820" y="538" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Predict a soft mixture</text>
+<text x="820" y="564" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">of the eight forms.</text>
+<text x="820" y="590" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Magnitude fixed at 1.</text>
+<text x="820" y="616" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">Gate the local change;</text>
+<text x="820" y="642" text-anchor="middle" font-family="DejaVu Sans" font-size="18" font-weight="normal" fill="#172333">apply channel scales.</text>
+<path d="M500,334 L500,353 L820,353 L820,372" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="820,372 813,359 827,359" fill="#42536b"/>
+<rect x="170" y="705" width="660" height="55" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="735" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">Three role-specific streams</text>
+<path d="M180,669 L180,687 L500,687 L500,705" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,705 493,692 507,692" fill="#42536b"/>
+<path d="M500,669 L500,687 L500,687 L500,705" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,705 493,692 507,692" fill="#42536b"/>
+<path d="M820,669 L820,687 L500,687 L500,705" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,705 493,692 507,692" fill="#42536b"/>
+<rect x="80" y="796" width="220" height="55" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="190" y="826" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">Q</text>
+<path d="M500,760 L500,778 L190,778 L190,796" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="190,796 183,783 197,783" fill="#42536b"/>
+<rect x="390" y="796" width="220" height="55" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="826" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">K</text>
+<path d="M500,760 L500,778 L500,778 L500,796" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,796 493,783 507,783" fill="#42536b"/>
+<rect x="700" y="796" width="220" height="55" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="810" y="826" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">V</text>
+<path d="M500,760 L500,778 L810,778 L810,796" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="810,796 803,783 817,783" fill="#42536b"/>
+<rect x="170" y="889" width="660" height="89" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="919" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">Ordinary multi-head attention</text>
+<text x="500" y="951" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Q and K give attention weights; those weights combine V.</text>
+<path d="M190,851 L190,870 L500,870 L500,889" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,889 493,876 507,876" fill="#42536b"/>
+<path d="M500,851 L500,870 L500,870 L500,889" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,889 493,876 507,876" fill="#42536b"/>
+<path d="M810,851 L810,870 L500,870 L500,889" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,889 493,876 507,876" fill="#42536b"/>
+<rect x="170" y="1012" width="660" height="55" rx="12" fill="#f0f5fb" stroke="#9aacbf" stroke-width="1.5"/>
+<text x="500" y="1042" text-anchor="middle" font-family="DejaVu Sans" font-size="21" font-weight="bold" fill="#172333">Output projection W_O</text>
+<path d="M500,978 L500,995 L500,995 L500,1012" fill="none" stroke="#42536b" stroke-width="2.5"/>
+<polygon points="500,1012 493,999 507,999" fill="#42536b"/>
+<text x="500" y="1114" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="normal" fill="#526377">The global K/V permutations are learned parameters shared across inputs.</text>
+<text x="500" y="1148" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="normal" fill="#526377">Hard Beneš switches avoid storing a dense d-by-d permutation matrix.</text>
+<text x="500" y="1182" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="normal" fill="#526377">Encoder: this module. Other sites: one shared projection.</text>
+<text x="500" y="1216" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="normal" fill="#526377">Local mixtures depend on the input. No positivity or order check.</text>
+<text x="500" y="1255" text-anchor="middle" font-family="DejaVu Sans" font-size="15" font-weight="normal" fill="#526377">Embedding, normalization, residual connections and FFNs are omitted.</text>
+</svg>
