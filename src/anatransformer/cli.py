@@ -423,7 +423,11 @@ def parser() -> argparse.ArgumentParser:
     )
 
     evaluate = commands.add_parser(
-        "evaluate", help="Decode saved weights and bootstrap the score."
+        "evaluate",
+        help=(
+            "Generate predictions with saved weights. "
+            "Calculate a bootstrap confidence interval."
+        ),
     )
     evaluate.add_argument("--run", type=Path, required=True)
     evaluate.add_argument("--split", choices=("dev", "test", "gen"))

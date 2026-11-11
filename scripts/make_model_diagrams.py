@@ -220,7 +220,7 @@ def ordered_change(diagram, source, *, adaptive=False, nonlinear=False):
     checked = diagram.next(
         grouped,
         "Positive quadruples: sort + check",
-        ["Two positive versions; 0 < a < b ≤ c < d"],
+        ["Two positive representations; 0 < a < b ≤ c < d"],
         fill=POSITIVE,
     )
     chosen = diagram.next(

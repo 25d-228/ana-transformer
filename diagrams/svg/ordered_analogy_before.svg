@@ -11,7 +11,7 @@
 <polygon points="500,190 494,178 506,178" fill="#42536b"/>
 <rect x="170" y="295" width="660" height="77" rx="12" fill="#fff3dc" stroke="#9aacbf" stroke-width="1.5"/>
 <text x="500" y="326" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Positive quadruples: sort + check</text>
-<text x="500" y="353" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Two positive versions; 0 &lt; a &lt; b ≤ c &lt; d</text>
+<text x="500" y="353" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Two positive representations; 0 &lt; a &lt; b ≤ c &lt; d</text>
 <path d="M500,267 L500,281 L500,281 L500,295" fill="none" stroke="#42536b" stroke-width="2.5"/>
 <polygon points="500,295 494,283 506,283" fill="#42536b"/>
 <rect x="170" y="400" width="660" height="77" rx="12" fill="#fff3dc" stroke="#9aacbf" stroke-width="1.5"/>

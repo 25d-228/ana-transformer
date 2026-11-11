@@ -168,7 +168,7 @@ Translation uses BLEU; COGS reports generalization exact match. Scores include
 
 Start with [models/factory.py](src/anatransformer/models/factory.py) for model
 definitions, [tasks.py](src/anatransformer/tasks.py) for task settings, and
-[train.py](src/anatransformer/train.py) for optimization and resume.
+[train.py](src/anatransformer/train.py) for training and checkpoint restoration.
 [analogy.py](src/anatransformer/models/analogy.py) implements positive grouping
 and ordered transformations. Model diagrams are available as
 [PNG](diagrams/png/) and editable [SVG](diagrams/svg/).

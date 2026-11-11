@@ -65,8 +65,8 @@ def translate_texts(
     if batch_size < 1:
         raise ValueError("Decode batch size must be positive.")
     encoded = [tokenizer.encode(text, task.max_source_length) for text in texts]
-    # Similar lengths share a decode batch, so short sentences avoid paying for
-    # the longest sentence in the split. Restore the caller's order afterwards.
+    # Place sentences with similar token counts in the same batch to reduce padding.
+    # Restore the original sentence order after decoding.
     order = sorted(range(len(encoded)), key=lambda index: len(encoded[index]))
     predictions = [""] * len(texts)
     limit = max_length or task.max_decode_length
