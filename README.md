@@ -81,7 +81,7 @@ for each fresh run.
 The [notebook](notebooks/ana_transformer_demo.ipynb) starts with a
 4×4 permutation matrix and numerical analogy, then follows Adaptive ordered
 analogy from positive, ordered quadraples to translation.
-The [Prerun notebook (CPU)](notebooks/ana_transformer_demo_prerun.ipynb)
+The [executed notebook (CPU)](notebooks/ana_transformer_demo_executed.ipynb)
 can be read without running the code.
 
 Install the optional notebook tools with **uv**:

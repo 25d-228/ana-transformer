@@ -9,6 +9,7 @@ import platform
 import shutil
 import sys
 import time
+from collections.abc import Callable
 from dataclasses import asdict
 from datetime import datetime
 from importlib.resources import files
@@ -83,7 +84,7 @@ def _normalise(value: dict) -> dict:
     return json.loads(json.dumps(value))
 
 
-def _train(args) -> None:
+def _train(args, *, on_step: Callable[[int, float], None] | None = None) -> None:
     device = _device(args.device)
     task = get_task(args.task)
     tokenizer = _tokenizer(task, args.data_dir)
@@ -251,6 +252,7 @@ def _train(args) -> None:
         score_dev=score_dev,
         resume=args.resume,
         time_budget=budget,
+        on_step=on_step,
     )
     if args.dry_run:
         # A generation after reload exercises the checkpoint used by translate.
@@ -453,7 +455,8 @@ def parser() -> argparse.ArgumentParser:
     return root
 
 
-def main(argv=None) -> None:
+def main(argv=None, *, on_step: Callable[[int, float], None] | None = None) -> None:
+    """Run a command, with an optional training progress callback for notebooks."""
     root = parser()
     args = root.parse_args(argv)
     try:
@@ -468,7 +471,7 @@ def main(argv=None) -> None:
                     json.dumps(prepare_task(name, args.data_dir), indent=2), flush=True
                 )
         elif args.command == "train":
-            _train(args)
+            _train(args, on_step=on_step)
         elif args.command == "evaluate":
             _evaluate(args)
         elif args.command == "translate":

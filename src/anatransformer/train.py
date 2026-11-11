@@ -7,6 +7,7 @@ import math
 import os
 import random
 import time
+from collections.abc import Callable
 from pathlib import Path
 
 import torch
@@ -118,11 +119,13 @@ def train(
     score_dev=None,
     resume: bool = False,
     time_budget: float | None = None,
+    on_step: Callable[[int, float], None] | None = None,
 ) -> dict:
     """Train and restore the selected weights; retain a full resume checkpoint.
 
     ``time_budget`` is reserved for the dry run. Ordinary runs always complete
     their recipe's update count, even when a development score stops improving.
+    ``on_step`` receives the completed update number and its training loss.
     """
     if not 0 < config.microbatch <= config.batch_size:
         raise ValueError("Microbatch must be between 1 and the effective batch.")
@@ -230,6 +233,8 @@ def train(
         if not math.isfinite(train_loss + grad_norm):
             raise FloatingPointError(f"Non-finite loss or gradient at step {step}.")
         optimizer.step()
+        if on_step is not None:
+            on_step(step, train_loss)
 
         elapsed = time.monotonic() - started
         timed_out = time_budget is not None and elapsed >= time_budget
