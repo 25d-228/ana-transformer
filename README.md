@@ -80,7 +80,7 @@ for each fresh run.
 
 The [notebook](notebooks/ana_transformer_demo.ipynb) starts with a
 4×4 permutation matrix and numerical analogy, then follows Adaptive ordered
-analogy from positive, ordered quadraples to translation.
+analogy from positive, ordered quadruples to translation.
 The [executed notebook (CPU)](notebooks/ana_transformer_demo_executed.ipynb)
 can be read without running the code.
 
@@ -120,7 +120,7 @@ The notebook uses `DEVICE = "cpu"` by default. For an NVIDIA GPU, set
 | Ordered analogy (before projection) | `ordered_analogy_before` |
 | Adaptive ordered analogy | `adaptive_ordered_analogy` |
 
-Ordered models construct positive representations, sort each quadraple, check
+Ordered models construct positive representations, sort each quadruple, check
 `0 < a < b <= c < d`, and choose an equivalent form with a positive scale.
 See [model descriptions and diagrams](docs/reproduction.md#models).
 

@@ -1,6 +1,6 @@
 """Positive, ordered numerical analogy inside attention projections.
 
-The preservation statement is local: an accepted quadraple receives one of
+The preservation statement is local: an accepted quadruple receives one of
 the eight equivalent forms and a common positive scale. Grouping, signed
 combination, low-rank branches, and attention are outside that statement.
 No power is estimated or learned by these permutation models.
@@ -99,7 +99,7 @@ class DynamicBenes(DiagnosticModule):
         return values, inverse
 
 
-def valid_canonical_quadraples(values: Tensor) -> Tensor:
+def valid_canonical_quadruples(values: Tensor) -> Tensor:
     """Require 0 < a < b <= c < d, including finiteness and the middle tie."""
     a, b, c, d = values.unbind(dim=-1)
     return torch.isfinite(values).all(dim=-1) & (a > 0) & (a < b) & (b <= c) & (c < d)
@@ -140,8 +140,8 @@ class CanonicalPreparation(nn.Module):
         )
         real = pad_mask.bool().unsqueeze(-1).expand(positive.shape[:-1])
         eligible = (
-            valid_canonical_quadraples(positive)
-            & valid_canonical_quadraples(negative)
+            valid_canonical_quadruples(positive)
+            & valid_canonical_quadruples(negative)
             & real
         )
         canonical_signed = positive - negative.flip(-1)
@@ -162,11 +162,11 @@ class AnalogyChange(DiagnosticModule):
     """One hard equivalent form and common scale, then a signed combination."""
 
     diagnostic_names = (
-        "quadraples_seen",
-        "eligible_quadraples",
+        "quadruples_seen",
+        "eligible_quadruples",
         "nonidentity_routes",
-        "scaled_quadraples",
-        "changed_quadraples",
+        "scaled_quadruples",
+        "changed_quadruples",
     )
 
     def __init__(self, d_model: int) -> None:
@@ -528,15 +528,15 @@ def collect_diagnostics(
             module.diagnostics_enabled = False
     fractions = {}
     for numerator, denominator, label in (
-        ("eligible_quadraples", "quadraples_seen", "eligible_fraction"),
+        ("eligible_quadruples", "quadruples_seen", "eligible_fraction"),
         (
             "nonidentity_routes",
-            "eligible_quadraples",
+            "eligible_quadruples",
             "routed_fraction_of_eligible",
         ),
         (
-            "changed_quadraples",
-            "eligible_quadraples",
+            "changed_quadruples",
+            "eligible_quadruples",
             "changed_fraction_of_eligible",
         ),
         ("global_swaps", "global_switches", "global_swap_fraction"),

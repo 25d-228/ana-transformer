@@ -1,7 +1,7 @@
 """Dense projections and the two local permutation variants.
 
 The local mixer predicts a soft blend of the eight forms. It does not enforce
-positive, ordered quadraples; that constraint belongs to the ordered models.
+positive, ordered quadruples; that constraint belongs to the ordered models.
 """
 
 from __future__ import annotations

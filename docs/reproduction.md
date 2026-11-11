@@ -30,7 +30,7 @@ sorting or analogy operation. Editable SVGs are in [diagrams/svg/](../diagrams/s
 
 An input-dependent hard Beneš permutation groups each token's channels.
 The module constructs `softplus(x) + 1e-6` and `softplus(-x) + 1e-6`, sorts each
-quadraple, and requires both positive representations to be finite and satisfy
+quadruple, and requires both positive representations to be finite and satisfy
 `0 < a < b <= c < d`. Only the middle tie is allowed. Padding and rejected
 groups receive zero adjustment.
 

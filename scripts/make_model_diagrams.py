@@ -219,7 +219,7 @@ def ordered_change(diagram, source, *, adaptive=False, nonlinear=False):
     )
     checked = diagram.next(
         grouped,
-        "Positive quadraples: sort + check",
+        "Positive quadruples: sort + check",
         ["Two positive versions; 0 < a < b ≤ c < d"],
         fill=POSITIVE,
     )
@@ -228,7 +228,7 @@ def ordered_change(diagram, source, *, adaptive=False, nonlinear=False):
         "Q/K/V: choose 1 of 8 forms",
         ["8 candidate positive scales; 1 common scale"]
         if adaptive
-        else ["One common positive scale per quadraple"],
+        else ["One common positive scale per quadruple"],
         fill=PURPLE if adaptive else POSITIVE,
     )
     return diagram.next(
@@ -236,7 +236,7 @@ def ordered_change(diagram, source, *, adaptive=False, nonlinear=False):
         "Combine changes + restore order",
         ["Nonlinear layer + learned strength"]
         if nonlinear
-        else ["Input-dependent strength per quadraple"]
+        else ["Input-dependent strength per quadruple"]
         if adaptive
         else ["Learned strength per Q/K/V role"],
         fill=PURPLE if adaptive or nonlinear else GREEN,
@@ -339,7 +339,7 @@ def before_projection(*, adaptive=False):
         joined,
         [
             "Encoder shown. Cross: small branches. Decoder self: shared.",
-            "Form + scale preserve analogy within each quadraple.",
+            "Form + scale preserve analogy within each quadruple.",
         ],
     )
 
@@ -356,7 +356,7 @@ def ordered_analogy():
         joined,
         [
             "Encoder shown. Cross: small branches. Decoder self: shared.",
-            "Form + scale preserve analogy within each quadraple.",
+            "Form + scale preserve analogy within each quadruple.",
         ],
     )
 

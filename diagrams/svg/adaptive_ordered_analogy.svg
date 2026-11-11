@@ -10,7 +10,7 @@
 <path d="M500,162 L500,176 L500,176 L500,190" fill="none" stroke="#42536b" stroke-width="2.5"/>
 <polygon points="500,190 494,178 506,178" fill="#42536b"/>
 <rect x="170" y="295" width="660" height="77" rx="12" fill="#fff3dc" stroke="#9aacbf" stroke-width="1.5"/>
-<text x="500" y="326" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Positive quadraples: sort + check</text>
+<text x="500" y="326" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Positive quadruples: sort + check</text>
 <text x="500" y="353" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Two positive versions; 0 &lt; a &lt; b ≤ c &lt; d</text>
 <path d="M500,267 L500,281 L500,281 L500,295" fill="none" stroke="#42536b" stroke-width="2.5"/>
 <polygon points="500,295 494,283 506,283" fill="#42536b"/>
@@ -21,7 +21,7 @@
 <polygon points="500,400 494,388 506,388" fill="#42536b"/>
 <rect x="170" y="505" width="660" height="77" rx="12" fill="#f1eaff" stroke="#9aacbf" stroke-width="1.5"/>
 <text x="500" y="536" text-anchor="middle" font-family="DejaVu Sans" font-size="22" font-weight="bold" fill="#172333">Combine changes + restore order</text>
-<text x="500" y="563" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Input-dependent strength per quadraple</text>
+<text x="500" y="563" text-anchor="middle" font-family="DejaVu Sans" font-size="19" font-weight="normal" fill="#172333">Input-dependent strength per quadruple</text>
 <path d="M500,477 L500,491 L500,491 L500,505" fill="none" stroke="#42536b" stroke-width="2.5"/>
 <polygon points="500,505 494,493 506,493" fill="#42536b"/>
 <rect x="170" y="610" width="660" height="52" rx="12" fill="#e7f6ee" stroke="#9aacbf" stroke-width="1.5"/>
@@ -54,5 +54,5 @@
 <path d="M500,933 L500,947 L500,947 L500,961" fill="none" stroke="#42536b" stroke-width="2.5"/>
 <polygon points="500,961 494,949 506,949" fill="#42536b"/>
 <text x="500" y="1051" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="normal" fill="#526377">Encoder shown. Cross: small branches. Decoder self: shared.</text>
-<text x="500" y="1078" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="normal" fill="#526377">Form + scale preserve analogy within each quadraple.</text>
+<text x="500" y="1078" text-anchor="middle" font-family="DejaVu Sans" font-size="17" font-weight="normal" fill="#526377">Form + scale preserve analogy within each quadruple.</text>
 </svg>
