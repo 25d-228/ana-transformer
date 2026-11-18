@@ -17,6 +17,13 @@ def size(cell: dict, full: dict) -> str:
     return f"{count / 1_000_000:.3f}M{suffix}"
 
 
+def model_row(model: dict, values: list[str]) -> str:
+    row = [model["label"], *values]
+    if model["name"] not in {"transformer", "shared_projection"}:
+        row = [f"**{value}**" for value in row]
+    return "| " + " | ".join(row) + " |"
+
+
 def main() -> None:
     source = ROOT / "results" / "table.json"
     report = json.loads(source.read_text(encoding="utf-8"))
@@ -27,21 +34,22 @@ def main() -> None:
         "",
         "M means one million trainable parameters. Percentages show the reduction "
         "from the Original Transformer for that task.",
+        "Bold rows identify our models.",
         "",
         "| Model | Multi30k size | EN→DE | EN→FR | EN→CS | IWSLT14 size | DE→EN |",
         "|---|---:|---:|---:|---:|---:|---:|",
     ]
     for model in models:
         cells = model["cells"]
-        row = [model["label"], size(cells["multi30k_en_de"], full["multi30k_en_de"])]
-        row += [
+        values = [size(cells["multi30k_en_de"], full["multi30k_en_de"])]
+        values += [
             score(cells[f"multi30k_en_{language}"]) for language in ("de", "fr", "cs")
         ]
-        row += [
+        values += [
             size(cells["iwslt14_de_en"], full["iwslt14_de_en"]),
             score(cells["iwslt14_de_en"]),
         ]
-        lines.append("| " + " | ".join(row) + " |")
+        lines.append(model_row(model, values))
     lines += [
         "",
         "COGS reports exact match on the generalization split.",
@@ -51,9 +59,7 @@ def main() -> None:
     ]
     for model in models:
         cell = model["cells"]["cogs"]
-        lines.append(
-            f"| {model['label']} | {size(cell, full['cogs'])} | {score(cell)} |"
-        )
+        lines.append(model_row(model, [size(cell, full["cogs"]), score(cell)]))
     lines += [
         "",
         "Translation uses case-sensitive corpus BLEU with SacreBLEU's `13a` "
