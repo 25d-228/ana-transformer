@@ -1,0 +1,14 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{modeldiagram}
+\begin{document}
+\begin{tikzpicture}[model]
+  \modeltitle{Transformer with one projection}{Self-attention shown}
+  \node[block, below=of input] (shared) {Shared projection};
+  \stepfrom{input}{shared}
+  \threeroles{shared}{$Q$ scale}{$K$ scale}{$V$ scale}
+  \node[block, below=of krole] (attention) {Attention $(Q,K,V)$};
+  \collectroles{attention}
+  \node[below=of attention] (output) {Output projection};
+  \stepfrom{attention}{output}
+\end{tikzpicture}
+\end{document}

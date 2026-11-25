@@ -1,0 +1,17 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{modeldiagram}
+\begin{document}
+\begin{tikzpicture}[model]
+  \modeltitle{Full permutation}{Encoder self-attention}
+  \node[block, below=of input] (shared) {Shared projection};
+  \stepfrom{input}{shared}
+  \threeroles{shared}{$Q$\\\detail{Keep order}}{$K$\\\detail{Bene\v{s} shuffle}}{$V$\\\detail{Bene\v{s} shuffle}}
+  \node[block, below=of krole] (mix)
+    {Mix eight local forms for each role\\\detail{Token-dependent weights, unit magnitude}};
+  \collectroles{mix}
+  \node[block, below=of mix] (blend) {Blend with each role's input and scale channels};
+  \stepfrom{mix}{blend}
+  \attentionout{blend}
+  \node[site, below=3mm of output] {The learned $K$ and $V$ shuffles are fixed across tokens.};
+\end{tikzpicture}
+\end{document}

@@ -24,7 +24,8 @@ The last four models use branch width `d_model / 8` in encoder self-attention
 and decoder cross-attention. Ordered transformations occur in encoder
 self-attention; cross-attention uses ordinary branches. Decoder self-attention
 uses the shared projection with channel scales. The low-rank control has no
-sorting or analogy operation. Editable SVGs are in [diagrams/svg/](../diagrams/svg/).
+sorting or analogy operation. The [TikZ sources](../diagrams/tikz/) define
+the diagrams. [SVG versions](../diagrams/svg/) are available for use in slides.
 
 ### Ordered transformations
 

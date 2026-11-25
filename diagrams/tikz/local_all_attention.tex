@@ -1,0 +1,17 @@
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{modeldiagram}
+\begin{document}
+\begin{tikzpicture}[model]
+  \modeltitle{Local (all attention)}{Local mixing at every attention site}
+  \node[block, below=of input] (shared) {Shared projection $z$};
+  \node[block, below=of shared] (mix)
+    {Mix eight forms within each group of four\\\detail{Each token supplies weights and a magnitude per role}};
+  \node[block, below=of mix] (blend) {Blend with $z$ and apply channel scales};
+  \stepfrom{input}{shared}
+  \stepfrom{shared}{mix}
+  \stepfrom{mix}{blend}
+  \coordinate (outside) at ($(mix.west)+(-4.5mm,0)$);
+  \draw[flow] (shared.west) -- (outside |- shared.west) |- (blend.west);
+  \attentionout{blend}
+\end{tikzpicture}
+\end{document}

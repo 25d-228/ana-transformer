@@ -170,9 +170,10 @@ Start with [models/factory.py](src/anatransformer/models/factory.py) for model
 definitions, [tasks.py](src/anatransformer/tasks.py) for task settings, and
 [train.py](src/anatransformer/train.py) for training and checkpoint restoration.
 [analogy.py](src/anatransformer/models/analogy.py) implements positive grouping
-and ordered transformations. Model diagrams are available as
-[PNG](diagrams/png/) and editable [SVG](diagrams/svg/).
+and ordered transformations. The model diagrams are available as
+[PNG](diagrams/png/) and [SVG](diagrams/svg/), with [TikZ sources](diagrams/tikz/).
 
 `python -m anatransformer` also accepts all CLI commands. Use `--help` to see
-options. Tables and diagrams can be regenerated with the scripts in
-[scripts/](scripts/); PNG rendering uses ImageMagick.
+options. To rebuild the diagrams and refresh the notebook figure, run
+`python scripts/make_model_diagrams.py`. This requires pdfLaTeX with TikZ,
+the standalone class, Latin Modern fonts, and Poppler's `pdftocairo`.

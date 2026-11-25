@@ -1,0 +1,89 @@
+\ProvidesPackage{modeldiagram}[Model diagrams for AnaTransformer]
+\RequirePackage[T1]{fontenc}
+\RequirePackage{lmodern}
+\RequirePackage{tikz}
+\usetikzlibrary{arrows.meta,backgrounds,calc,positioning}
+
+\definecolor{ink}{HTML}{203246}
+\definecolor{wire}{HTML}{485D70}
+\definecolor{slate}{HTML}{A8B7C2}
+\definecolor{paperblue}{HTML}{EEF4F8}
+\definecolor{teal}{HTML}{44867D}
+\definecolor{paperteal}{HTML}{EDF6F3}
+\tikzset{
+  model/.style={font=\sffamily\small, text=ink, align=center,
+    node distance=3.7mm, show background rectangle,
+    background rectangle/.style={draw=none,fill=white}},
+  title/.style={font=\sffamily\bfseries\large, inner sep=0pt},
+  site/.style={font=\sffamily\footnotesize, text=wire, inner sep=0pt},
+  block/.style={draw=slate, fill=paperblue, rounded corners=2pt,
+    minimum width=5.4cm, minimum height=6.5mm, inner xsep=5pt, inner ysep=3pt},
+  analogy/.style={block, minimum width=6.55cm, draw=teal, fill=paperteal},
+  branch/.style={block, minimum width=3.26cm},
+  role/.style={block, minimum width=2.03cm},
+  signal/.style={draw=wire, line width=.65pt, line join=round},
+  flow/.style={signal, -{Stealth[length=1.8mm,width=1.45mm]}},
+}
+\newcommand{\detail}[1]{{\footnotesize #1}}
+\newcommand{\modeltitle}[2]{%
+  \node[title] (title) {#1};
+  \node[site, below=2mm of title] (site) {#2};
+  \node[below=4mm of site] (input) {Token features $x$};
+}
+\newcommand{\stepfrom}[2]{\draw[flow] (#1.south) -- (#2.north);}
+\newcommand{\attentionout}[1]{%
+  \node[block, below=of #1] (attention) {Attention $(Q,K,V)$};
+  \node[below=of attention] (output) {Output projection};
+  \stepfrom{#1}{attention}
+  \stepfrom{attention}{output}
+}
+% Draw each fork with one stem. Separate arrows enter the next block
+% directly below their source nodes.
+\newcommand{\forktwo}[3]{%
+  \coordinate (fork) at ($(#1.south)!.48!(#1.south |- #2.north)$);
+  \draw[signal] (#1.south) -- (fork);
+  \draw[flow] (fork) -| (#2.north);
+  \draw[flow] (fork) -| (#3.north);
+}
+\newcommand{\threeroles}[4]{%
+  \node[role, below=7mm of #1] (krole) {#3};
+  \node[role, left=2.5mm of krole] (qrole) {#2};
+  \node[role, right=2.5mm of krole] (vrole) {#4};
+  \forktwo{#1}{qrole}{vrole}
+  \draw[flow] (fork) -- (krole.north);
+}
+\newcommand{\collectroles}[1]{%
+  \foreach \r in {qrole,krole,vrole}
+    \draw[flow] (\r.south) -- (\r.south |- #1.north);
+}
+\newcommand{\preparegroups}[1]{%
+  \node[analogy, below=of #1] (group)
+    {Group each token's channels in fours\\\detail{Input-dependent Bene\v{s} permutation}};
+  \node[analogy, below=of group] (order)
+    {Sort the two positive Softplus quadruples\\\detail{Both must satisfy $0<a<b\leq c<d$}};
+  \stepfrom{#1}{group}
+  \stepfrom{group}{order}
+}
+\newcommand{\skipleft}[2]{%
+  \coordinate (outside) at ($(order.west)+(-4.5mm,0)$);
+  \draw[flow] (#1.west) -- (outside |- #1.west) |- (#2.west);
+}
+\newcommand{\placebranches}[3]{%
+  \coordinate (midbranches) at ($(#1.south)+(0,-10mm)$);
+  \node[branch] (dense) at ($(midbranches)+(-1.78cm,0)$) {#2};
+  \node[branch] (small) at ($(midbranches)+(1.78cm,0)$) {#3};
+}
+\newcommand{\sumbranches}{%
+  \node[block, anchor=north] (sum) at ($(midbranches |- dense.south)+(0,-5mm)$)
+    {Add the two outputs for each role};
+  \draw[flow] (dense.south) -- (dense.south |- sum.north);
+  \draw[flow] (small.south) -- (small.south |- sum.north);
+  \attentionout{sum}
+}
+\newcommand{\parallelprojections}[1]{%
+  \placebranches{#1}{Shared projection\\\detail{Channel scale per role}}
+    {Low-rank branch\\\detail{One per role}}
+  \forktwo{#1}{dense}{small}
+  \sumbranches
+}
+\endinput
