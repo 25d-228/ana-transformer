@@ -1,4 +1,4 @@
-"""Render the TikZ diagrams as SVG and PNG. Refresh the notebook figure."""
+"""Build the slide PDFs from TikZ and refresh the notebook figure."""
 
 from __future__ import annotations
 
@@ -34,16 +34,13 @@ def embed_in_notebooks(png: Path) -> None:
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, default=DIAGRAMS)
-    parser.add_argument("--svg-only", action="store_true")
     args = parser.parse_args()
     for tool in ("pdflatex", "pdftocairo"):
         if not shutil.which(tool):
             parser.error(f"{tool} is required to build model diagrams")
 
     output = args.out.resolve()
-    (output / "svg").mkdir(parents=True, exist_ok=True)
-    if not args.svg_only:
-        (output / "png").mkdir(parents=True, exist_ok=True)
+    (output / "pdf").mkdir(parents=True, exist_ok=True)
 
     with TemporaryDirectory() as tmp:
         for source in sorted(SOURCES.glob("*.tex")):
@@ -64,31 +61,24 @@ def main() -> None:
             if latex.returncode:
                 raise SystemExit(latex.stdout)
             pdf = Path(tmp) / f"{name}.pdf"
-            subprocess.run(
-                ["pdftocairo", "-svg", pdf, output / "svg" / f"{name}.svg"],
-                check=True,
-            )
-            if not args.svg_only:
-                render = ["pdftocairo", "-png", "-singlefile"]
+            shutil.copyfile(pdf, output / "pdf" / pdf.name)
+            if name == NOTEBOOK_FIGURE and output == DIAGRAMS:
+                preview = Path(tmp) / name
                 subprocess.run(
-                    [*render, "-r", "225", pdf, output / "png" / name], check=True
+                    [
+                        "pdftocairo",
+                        "-png",
+                        "-singlefile",
+                        "-scale-to-x",
+                        "680",
+                        "-scale-to-y",
+                        "-1",
+                        pdf,
+                        preview,
+                    ],
+                    check=True,
                 )
-                if name == NOTEBOOK_FIGURE and output == DIAGRAMS:
-                    # Markdown attachments display at their natural pixel width.
-                    preview = Path(tmp) / name
-                    subprocess.run(
-                        [
-                            *render,
-                            "-scale-to-x",
-                            "500",
-                            "-scale-to-y",
-                            "-1",
-                            pdf,
-                            preview,
-                        ],
-                        check=True,
-                    )
-                    embed_in_notebooks(preview.with_suffix(".png"))
+                embed_in_notebooks(preview.with_suffix(".png"))
             print(name)
 
 

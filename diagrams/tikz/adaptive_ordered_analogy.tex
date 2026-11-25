@@ -2,17 +2,6 @@
 \usepackage{modeldiagram}
 \begin{document}
 \begin{tikzpicture}[model]
-  \modeltitle{Adaptive ordered analogy}{Encoder self-attention}
-  \preparegroups{input}
-  \node[analogy, below=of order] (form)
-    {Choose one of eight forms per role\\\detail{Use the form's positive scale for all four entries}};
-  \node[analogy, below=of form] (change)
-    {Combine changes and restore channel order\\\detail{Strength varies by role and quadruple}};
-  \node[block, below=of change] (adjust) {Add each role's adjustment to $x$};
-  \stepfrom{order}{form}
-  \stepfrom{form}{change}
-  \stepfrom{change}{adjust}
-  \skipleft{input}{adjust}
-  \parallelprojections{adjust}
+  \beforeprojection[^{*}]
 \end{tikzpicture}
 \end{document}

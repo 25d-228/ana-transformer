@@ -2,16 +2,16 @@
 \usepackage{modeldiagram}
 \begin{document}
 \begin{tikzpicture}[model]
-  \modeltitle{Full permutation}{Encoder self-attention}
-  \node[block, below=of input] (shared) {Shared projection};
-  \stepfrom{input}{shared}
-  \threeroles{shared}{$Q$\\\detail{Keep order}}{$K$\\\detail{Bene\v{s} shuffle}}{$V$\\\detail{Bene\v{s} shuffle}}
-  \node[block, below=of krole] (mix)
-    {Mix eight local forms for each role\\\detail{Token-dependent weights, unit magnitude}};
-  \collectroles{mix}
-  \node[block, below=of mix] (blend) {Blend with each role's input and scale channels};
-  \stepfrom{mix}{blend}
-  \attentionout{blend}
-  \node[site, below=3mm of output] {The learned $K$ and $V$ shuffles are fixed across tokens.};
+  \inputmatrix
+  \attentionhead
+  \sharedstage
+  \rolefork{S}{3.36}
+  \foreach \role/\y in {Q/1.45,K/0,V/-1.45}{
+    \permglyph{P\role}{4.43}{\y}{\role}
+    \formglyph{T\role}{5.80}{\y}{\role}
+    \draw[flow] (fork\role) -- (P\role.west);
+    \draw[flow] (P\role.east) -- (T\role.west);
+    \draw[flow] (T\role.east) -- (\role.west);
+  }
 \end{tikzpicture}
 \end{document}

@@ -2,11 +2,12 @@
 \usepackage{modeldiagram}
 \begin{document}
 \begin{tikzpicture}[model]
-  \modeltitle{Original Transformer}{Self-attention shown}
-  \threeroles{input}{$Q$ projection}{$K$ projection}{$V$ projection}
-  \node[block, below=of krole] (attention) {Attention $(Q,K,V)$};
-  \collectroles{attention}
-  \node[below=of attention] (output) {Output projection};
-  \stepfrom{attention}{output}
+  \inputmatrix
+  \attentionhead
+  \foreach \role/\y in {Q/1.45,K/0,V/-1.45}{
+    \weightglyph{W\role}{1.35}{\y}{\mathbf W_{\role}}
+    \draw[flow] (X.east) to[out=0,in=180] (W\role.west);
+    \draw[flow] (W\role.east) -- (\role.west);
+  }
 \end{tikzpicture}
 \end{document}

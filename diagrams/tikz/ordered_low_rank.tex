@@ -2,7 +2,16 @@
 \usepackage{modeldiagram}
 \begin{document}
 \begin{tikzpicture}[model]
-  \modeltitle{Ordered low-rank (without analogy)}{Encoder self-attention shown}
-  \parallelprojections{input}
+  \inputmatrix
+  \attentionhead
+  \sharedstage
+  \rolefork{S}{3.36}
+  \foreach \R/\h in {Q/1.45,K/0,V/-1.45}{
+    \scaleglyph{D\R}{5.20}{\h}{\mathbf D_{\R}}
+    \branchsum{\R}{\h}
+    \draw[flow] (fork\R) -- (D\R.west);
+    \draw[flow] (D\R.east) -- (sum\R.west);
+    \rawbranch{\R}{\h}
+  }
 \end{tikzpicture}
 \end{document}

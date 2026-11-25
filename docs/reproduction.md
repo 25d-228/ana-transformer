@@ -11,21 +11,27 @@ sinusoidal positions, and task-specific training recipes.
 
 | Model | Projection design | Diagram |
 |---|---|---|
-| Original Transformer | Independent dense Q, K, and V projections. | [PNG](../diagrams/png/transformer.png) |
-| Transformer with one projection | Shared dense projection with separate channel scales. | [PNG](../diagrams/png/shared_projection.png) |
-| Local (all attention) | Token-dependent mixtures of eight local forms at every attention site. | [PNG](../diagrams/png/local_all_attention.png) |
-| Full permutation | Static learned K/V Beneš permutations and local mixing in encoder attention. | [PNG](../diagrams/png/full_permutation.png) |
-| Ordered analogy | Ordered transformations after projection and a small nonlinear combination. | [PNG](../diagrams/png/ordered_analogy.png) |
-| Ordered low-rank (without analogy) | Shared projection with ordinary compact Q/K/V branches. | [PNG](../diagrams/png/ordered_low_rank.png) |
-| Ordered analogy (before projection) | Ordered transformations adjust each role's input before projection. | [PNG](../diagrams/png/ordered_analogy_before.png) |
-| Adaptive ordered analogy | Before-projection transformations with local strength and per-form scales. | [PNG](../diagrams/png/adaptive_ordered_analogy.png) |
+| Original Transformer | Independent dense Q, K, and V projections. | [PDF](../diagrams/pdf/transformer.pdf) |
+| Transformer with one projection | Shared dense projection with separate channel scales. | [PDF](../diagrams/pdf/shared_projection.pdf) |
+| Local (all attention) | Each token sets the weights and magnitude for a mixture of eight local forms at each attention site. | [PDF](../diagrams/pdf/local_all_attention.pdf) |
+| Full permutation | K and V each use a learned Beneš permutation fixed across tokens. Q keeps its order. All three then mix the local forms. | [PDF](../diagrams/pdf/full_permutation.pdf) |
+| Ordered analogy | Each role adds a nonlinear adjustment to the shared projection. Its low-rank branch takes the original input. | [PDF](../diagrams/pdf/ordered_analogy.pdf) |
+| Ordered low-rank (without analogy) | Each role scales the shared projection and adds a low-rank branch from the original input. | [PDF](../diagrams/pdf/ordered_low_rank.pdf) |
+| Ordered analogy (before projection) | Each role adjusts the input using one learned strength. Its shared projection and low-rank branch both receive the adjusted input. | [PDF](../diagrams/pdf/ordered_analogy_before.pdf) |
+| Adaptive ordered analogy | The same two branches receive the adjusted input. Each form has its own positive scale, and the strength depends on the quadruple and role. | [PDF](../diagrams/pdf/adaptive_ordered_analogy.pdf) |
+
+Each diagram shows encoder self-attention. $X$ is the input, $W_S$ is the
+shared projection matrix, and $S$ is its output. For each role $r$ (Q, K, or V),
+$D_r$ scales the channels and $B_r$ is the low-rank branch. $T_r$ mixes local
+forms, $U_r$ applies an ordered adjustment, and $U_r^*$ marks its adaptive
+version. The attention weights $A$ multiply the values $V$ to give the head output $H$.
 
 The last four models use branch width `d_model / 8` in encoder self-attention
 and decoder cross-attention. Ordered transformations occur in encoder
 self-attention; cross-attention uses ordinary branches. Decoder self-attention
 uses the shared projection with channel scales. The low-rank control has no
 sorting or analogy operation. The [TikZ sources](../diagrams/tikz/) define
-the diagrams. [SVG versions](../diagrams/svg/) are available for use in slides.
+the diagrams. To use a diagram in Beamer, include its [PDF](../diagrams/pdf/) with `\includegraphics`.
 
 ### Ordered transformations
 

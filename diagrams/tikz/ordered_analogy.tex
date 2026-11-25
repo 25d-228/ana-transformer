@@ -2,24 +2,18 @@
 \usepackage{modeldiagram}
 \begin{document}
 \begin{tikzpicture}[model]
-  \modeltitle{Ordered analogy}{Encoder self-attention}
-  \node[block, below=of input] (shared) {Shared projection $z$};
-  \stepfrom{input}{shared}
-  \preparegroups{shared}
-  \node[analogy, below=of order] (form)
-    {Choose one of eight forms per role\\\detail{One positive scale for all four entries}};
-  \node[analogy, below=of form] (change)
-    {Combine changes and restore channel order\\\detail{Nonlinear combination, one strength per role}};
-  \node[block, below=of change] (adjust) {Add each role's adjustment to $z$};
-  \stepfrom{order}{form}
-  \stepfrom{form}{change}
-  \stepfrom{change}{adjust}
-  \skipleft{shared}{adjust}
-  \placebranches{adjust}{Channel scales\\\detail{One set per role}}
-    {Low-rank branch\\\detail{Original input $x$}}
-  \draw[flow] (adjust.south) -- ++(0,-2.5mm) -| (dense.north);
-  \coordinate (raw) at ($(order.east)+(4.5mm,0)$);
-  \draw[flow] (input.east) -- (raw |- input.east) |- (small.east);
-  \sumbranches
+  \inputmatrix
+  \attentionhead
+  \sharedstage
+  \rolefork{S}{3.00}
+  \foreach \R/\h in {Q/1.45,K/0,V/-1.45}{
+    \orderedglyph{U\R}{3.88}{\h}{\R}
+    \scaleglyph{D\R}{5.20}{\h}{\mathbf D_{\R}}
+    \branchsum{\R}{\h}
+    \draw[flow] (fork\R) -- (U\R.west);
+    \draw[flow] (U\R.east) -- (D\R.west);
+    \draw[flow] (D\R.east) -- (sum\R.west);
+    \rawbranch{\R}{\h}
+  }
 \end{tikzpicture}
 \end{document}

@@ -1,89 +1,152 @@
-\ProvidesPackage{modeldiagram}[Model diagrams for AnaTransformer]
+\ProvidesPackage{modeldiagram}[Attention diagrams for AnaTransformer]
 \RequirePackage[T1]{fontenc}
 \RequirePackage{lmodern}
 \RequirePackage{tikz}
-\usetikzlibrary{arrows.meta,backgrounds,calc,positioning}
+\usetikzlibrary{arrows.meta,calc}
+% Keep rebuilt PDFs independent of the time and temporary build path.
+\pdfinfoomitdate=1
+\pdftrailerid{}
+\pdfsuppressptexinfo=15
 
-\definecolor{ink}{HTML}{203246}
-\definecolor{wire}{HTML}{485D70}
-\definecolor{slate}{HTML}{A8B7C2}
-\definecolor{paperblue}{HTML}{EEF4F8}
-\definecolor{teal}{HTML}{44867D}
-\definecolor{paperteal}{HTML}{EDF6F3}
+\definecolor{InputColor}{RGB}{94,103,123}
+\definecolor{SharedColor}{RGB}{130,85,48}
+\definecolor{QueryColor}{RGB}{33,94,156}
+\definecolor{KeyColor}{RGB}{38,118,72}
+\definecolor{ValueColor}{RGB}{126,66,148}
+\definecolor{AttentionColor}{RGB}{198,118,18}
+\definecolor{OutputColor}{RGB}{0,125,145}
+\colorlet{AnalogyColor}{blue!65!black}
+\colorlet{GlobalPermutationColor}{orange!60!black}
+\colorlet{ProjectionOutline}{black!55}
 \tikzset{
-  model/.style={font=\sffamily\small, text=ink, align=center,
-    node distance=3.7mm, show background rectangle,
-    background rectangle/.style={draw=none,fill=white}},
-  title/.style={font=\sffamily\bfseries\large, inner sep=0pt},
-  site/.style={font=\sffamily\footnotesize, text=wire, inner sep=0pt},
-  block/.style={draw=slate, fill=paperblue, rounded corners=2pt,
-    minimum width=5.4cm, minimum height=6.5mm, inner xsep=5pt, inner ysep=3pt},
-  analogy/.style={block, minimum width=6.55cm, draw=teal, fill=paperteal},
-  branch/.style={block, minimum width=3.26cm},
-  role/.style={block, minimum width=2.03cm},
-  signal/.style={draw=wire, line width=.65pt, line join=round},
-  flow/.style={signal, -{Stealth[length=1.8mm,width=1.45mm]}},
+  model/.style={font=\sffamily\small, every node/.style={outer sep=0pt},
+    execute at begin picture={\path[use as bounding box] (-.62,-2.30) rectangle (11.90,2.24);}},
+  wire/.style={semithick, draw=black!55},
+  flow/.style={wire, -{Stealth[length=.4em,width=.3em]}},
+  symbol/.style={anchor=south, inner sep=1pt, font=\small},
+  op/.style={circle,draw=black!45,fill=white,inner sep=1pt,minimum size=4.5mm}
 }
-\newcommand{\detail}[1]{{\footnotesize #1}}
-\newcommand{\modeltitle}[2]{%
-  \node[title] (title) {#1};
-  \node[site, below=2mm of title] (site) {#2};
-  \node[below=4mm of site] (input) {Token features $x$};
+% name, center, number of rows and columns, cell width, color, math label
+\newcommand{\matrixglyph}[9][16]{%
+  \begin{scope}[shift={(#3,#4)}]
+    \pgfmathsetmacro{\mw}{#6*#7}
+    \pgfmathsetmacro{\mh}{#5*#7}
+    \node[rectangle, draw=none, inner sep=0pt,
+      minimum width=\mw cm,minimum height=\mh cm] (#2) at (0,0) {};
+    \fill[#8!#1] (#2.south west) rectangle (#2.north east);
+    \foreach \i in {1,...,#6}
+      \draw[#8!45,line width=.025em] (-\mw/2+\i*#7,-\mh/2)
+        -- ++(0,\mh);
+    \foreach \j in {1,...,#5}
+      \draw[#8!45,line width=.025em] (-\mw/2,-\mh/2+\j*#7)
+        -- ++(\mw,0);
+    \draw[#8,semithick] (#2.south west) rectangle (#2.north east);
+    \node[symbol,text=#8] at ($(#2.north)+(0,.04)$) {$#9$};
+  \end{scope}
 }
-\newcommand{\stepfrom}[2]{\draw[flow] (#1.south) -- (#2.north);}
-\newcommand{\attentionout}[1]{%
-  \node[block, below=of #1] (attention) {Attention $(Q,K,V)$};
-  \node[below=of attention] (output) {Output projection};
-  \stepfrom{#1}{attention}
-  \stepfrom{attention}{output}
+% Weights have a white background. Values, queries and keys retain their colors.
+\newcommand{\weightglyph}[4]{%
+  \matrixglyph[0]{#1}{#2}{#3}{6}{3}{.125}{ProjectionOutline}{#4}
 }
-% Draw each fork with one stem. Separate arrows enter the next block
-% directly below their source nodes.
-\newcommand{\forktwo}[3]{%
-  \coordinate (fork) at ($(#1.south)!.48!(#1.south |- #2.north)$);
-  \draw[signal] (#1.south) -- (fork);
-  \draw[flow] (fork) -| (#2.north);
-  \draw[flow] (fork) -| (#3.north);
+% Shade individual cells with a small inset so their grid lines stay visible.
+\newcommand{\markcells}[4]{%
+  \foreach \rowindex/\colindex in #4
+    \fill[#3] ($(#1.north west)+({(\colindex+.075)*#2},{-(\rowindex+.075)*#2})$)
+       rectangle ++({.85*#2},{-.85*#2});
 }
-\newcommand{\threeroles}[4]{%
-  \node[role, below=7mm of #1] (krole) {#3};
-  \node[role, left=2.5mm of krole] (qrole) {#2};
-  \node[role, right=2.5mm of krole] (vrole) {#4};
-  \forktwo{#1}{qrole}{vrole}
-  \draw[flow] (fork) -- (krole.north);
+\newcommand{\scaleglyph}[4]{%
+  \matrixglyph[0]{#1}{#2}{#3}{3}{3}{.165}{ProjectionOutline}{#4}
+  \markcells{#1}{.165}{black!35}{{0/0,1/1,2/2}}
 }
-\newcommand{\collectroles}[1]{%
-  \foreach \r in {qrole,krole,vrole}
-    \draw[flow] (\r.south) -- (\r.south |- #1.north);
+\newcommand{\inputmatrix}{%
+  \matrixglyph{X}{0}{0}{4}{6}{.175}{InputColor}{\mathbf X}
 }
-\newcommand{\preparegroups}[1]{%
-  \node[analogy, below=of #1] (group)
-    {Group each token's channels in fours\\\detail{Input-dependent Bene\v{s} permutation}};
-  \node[analogy, below=of group] (order)
-    {Sort the two positive Softplus quadruples\\\detail{Both must satisfy $0<a<b\leq c<d$}};
-  \stepfrom{#1}{group}
-  \stepfrom{group}{order}
+\newcommand{\sharedstage}{%
+  \weightglyph{WS}{1.35}{0}{\mathbf W_S}
+  \matrixglyph{S}{2.48}{0}{4}{3}{.175}{SharedColor}{\mathbf S}
+  \draw[flow] (X.east) -- (WS.west);
+  \draw[flow] (WS.east) -- (S.west);
 }
-\newcommand{\skipleft}[2]{%
-  \coordinate (outside) at ($(order.west)+(-4.5mm,0)$);
-  \draw[flow] (#1.west) -- (outside |- #1.west) |- (#2.west);
+\newcommand{\rolefork}[2]{%
+  \coordinate (forkQ) at (#2,1.45);
+  \coordinate (forkK) at (#2,0);
+  \coordinate (forkV) at (#2,-1.45);
+  \draw[wire] (#1.east) -- (forkK);
+  \draw[wire] (forkQ) -- (forkV);
+  \fill[black!55] (forkK) circle (.035);
 }
-\newcommand{\placebranches}[3]{%
-  \coordinate (midbranches) at ($(#1.south)+(0,-10mm)$);
-  \node[branch] (dense) at ($(midbranches)+(-1.78cm,0)$) {#2};
-  \node[branch] (small) at ($(midbranches)+(1.78cm,0)$) {#3};
+% Example forms follow the Q, K and V rows. They illustrate possible routes.
+\newcommand{\rolepattern}[1]{%
+  \edef\WhichRole{#1}\def\KeyRole{K}\def\ValueRole{V}
+  \def\patternA{0/0,1/2,2/1,3/3}%
+  \ifx\WhichRole\KeyRole\def\patternA{0/1,1/3,2/0,3/2}\fi
+  \ifx\WhichRole\ValueRole\def\patternA{0/3,1/2,2/1,3/0}\fi
 }
-\newcommand{\sumbranches}{%
-  \node[block, anchor=north] (sum) at ($(midbranches |- dense.south)+(0,-5mm)$)
-    {Add the two outputs for each role};
-  \draw[flow] (dense.south) -- (dense.south |- sum.north);
-  \draw[flow] (small.south) -- (small.south |- sum.north);
-  \attentionout{sum}
+\newcommand{\formglyph}[4]{%
+  \rolepattern{#4}
+  \matrixglyph[0]{#1}{#2}{#3}{8}{8}{.080}{AnalogyColor}{T_{#4}}
+  \foreach \offset in {0,4}{
+    \foreach \r/\c in \patternA
+      \fill[AnalogyColor!75] ($(#1.north west)+({(\c+\offset+.06)*.080},
+        {-(\r+\offset+.06)*.080})$) rectangle ++(.070,-.070);
+  }
 }
-\newcommand{\parallelprojections}[1]{%
-  \placebranches{#1}{Shared projection\\\detail{Channel scale per role}}
-    {Low-rank branch\\\detail{One per role}}
-  \forktwo{#1}{dense}{small}
-  \sumbranches
+\newcommand{\permglyph}[4]{%
+  \rolepattern{#4}
+  \def\globalpattern{0/0,1/1,2/2,3/3,4/4,5/5,6/6,7/7}%
+  \ifx\WhichRole\KeyRole\def\globalpattern{0/3,1/6,2/0,3/5,4/1,5/7,6/2,7/4}\fi
+  \ifx\WhichRole\ValueRole\def\globalpattern{0/2,1/4,2/6,3/0,4/7,5/3,6/1,7/5}\fi
+  \matrixglyph[0]{#1}{#2}{#3}{8}{8}{.080}{GlobalPermutationColor}{\mathbf\Pi_{#4}}
+  \markcells{#1}{.080}{GlobalPermutationColor}{\globalpattern}
+}
+\newcommand{\orderedglyph}[5][]{%
+  \rolepattern{#5}
+  \matrixglyph[0]{#2}{#3}{#4}{4}{4}{.14}{AnalogyColor}{U_{#5}#1}
+  \markcells{#2}{.14}{AnalogyColor!80}{\patternA}
+}
+\newcommand{\attentionhead}{%
+  \foreach \R/\h/\col in {Q/1.45/QueryColor,K/0/KeyColor,V/-1.45/ValueColor}
+    \matrixglyph{\R}{7.65}{\h}{4}{3}{.175}{\col}{\mathbf\R}
+  \matrixglyph{A}{9.27}{.78}{4}{4}{.175}{AttentionColor}{\mathbf A}
+  \matrixglyph{H}{11.52}{0}{4}{3}{.175}{OutputColor}{\mathbf H}
+  \node[op] (mix) at (10.50,0) {$\times$};
+  \draw[flow] (Q.east) to[out=0,in=155] ($(A.west)+(0,.11)$);
+  \draw[flow] (K.east) to[out=0,in=205] ($(A.west)+(0,-.11)$);
+  \draw[flow] (A.east) to[out=0,in=90] (mix.north);
+  \draw[flow] (V.east) -| (mix.south);
+  \draw[flow] (mix.east) -- (H.west);
+}
+% B_r is the private low-rank branch for role r.
+\newcommand{\branchsum}[2]{%
+  \node[op] (sum#1) at (6.64,#2) {$+$};
+  \draw[flow] (sum#1.east) -- (#1.west);
+}
+\newcommand{\rawbranch}[2]{%
+  \node[font=\small,inner sep=1pt] (branch#1) at (6.64,{#2-.67})
+    {$B_{#1}(\textcolor{InputColor}{\mathbf X})$};
+  \draw[flow] (branch#1.north) -- (sum#1.south);
+}
+% Before projection both paths receive the adjusted input U_r(X).
+% W_S on the three rows denotes the same learned matrix.
+\newcommand{\beforeprojection}[1][]{%
+  \inputmatrix
+  \attentionhead
+  \rolefork{X}{.96}
+  \foreach \R/\h in {Q/1.45,K/0,V/-1.45}{
+    \orderedglyph[#1]{U\R}{1.84}{\h}{\R}
+    \weightglyph{W\R}{3.58}{\h}{\mathbf W_S}
+    \scaleglyph{D\R}{5.20}{\h}{\mathbf D_{\R}}
+    \branchsum{\R}{\h}
+    \draw[flow] (fork\R) -- (U\R.west);
+    \draw[flow] (U\R.east) -- (W\R.west);
+    \draw[flow] (W\R.east) -- (D\R.west);
+    \draw[flow] (D\R.east) -- (sum\R.west);
+    \coordinate (tap) at (2.67,\h);
+    \fill[black!55] (tap) circle (.035);
+    \node[draw=black!55,fill=white,inner sep=1pt] (B\R)
+      at (4.36,{\h-.58}) {$B_{\R}$};
+    \draw[flow] (tap) |- (B\R.west);
+    \draw[flow] (B\R.east) -| (sum\R.south);
+  }
 }
 \endinput

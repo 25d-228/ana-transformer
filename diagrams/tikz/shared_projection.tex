@@ -2,13 +2,14 @@
 \usepackage{modeldiagram}
 \begin{document}
 \begin{tikzpicture}[model]
-  \modeltitle{Transformer with one projection}{Self-attention shown}
-  \node[block, below=of input] (shared) {Shared projection};
-  \stepfrom{input}{shared}
-  \threeroles{shared}{$Q$ scale}{$K$ scale}{$V$ scale}
-  \node[block, below=of krole] (attention) {Attention $(Q,K,V)$};
-  \collectroles{attention}
-  \node[below=of attention] (output) {Output projection};
-  \stepfrom{attention}{output}
+  \inputmatrix
+  \attentionhead
+  \sharedstage
+  \rolefork{S}{3.36}
+  \foreach \role/\y in {Q/1.45,K/0,V/-1.45}{
+    \scaleglyph{D\role}{5.80}{\y}{\mathbf D_{\role}}
+    \draw[flow] (fork\role) -- (D\role.west);
+    \draw[flow] (D\role.east) -- (\role.west);
+  }
 \end{tikzpicture}
 \end{document}
