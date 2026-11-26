@@ -4,7 +4,8 @@ Compact Transformers with shared attention projections and ordered numerical
 analogy. Sharing the Q/K/V projection saves parameters; the analogy modules
 add small transformations to recover translation performance.
 
-[Results](results/table.md) · [Notebook](notebooks/ana_transformer_demo.ipynb) ·
+[Results](results/table.md) · [Methods notebook](notebooks/methods.ipynb) ·
+[Translation demo](notebooks/translation.ipynb) ·
 [Models and reproduction](docs/reproduction.md)
 
 ## Installation
@@ -76,13 +77,14 @@ poor; this checks that training, saving, and generation work. Outputs are in
 `runs/demo/`, including `dry-run.examples.json`. Choose a new output directory
 for each fresh run.
 
-## Notebook
+## Notebooks
 
-The [notebook](notebooks/ana_transformer_demo.ipynb) starts with a
-4×4 permutation matrix and numerical analogy, then follows Adaptive ordered
-analogy from positive, ordered quadruples to translation.
-The [executed notebook (CPU)](notebooks/ana_transformer_demo_executed.ipynb)
-can be read without running the code.
+You can run either notebook independently or read its saved output.
+
+| Notebook | Contents | Saved output |
+|---|---|---|
+| [Methods](notebooks/methods.ipynb) | A 4×4 permutation example, ordered numerical analogy in attention, and the results of full training. | [View](notebooks/methods_executed.ipynb) |
+| [Translation demo](notebooks/translation.ipynb) | Train Adaptive ordered analogy on a small English–German sample, inspect the forms chosen for Q/K/V, and translate a sentence. | [View CPU run](notebooks/translation_executed.ipynb) |
 
 Install the optional notebook tools with **uv**:
 
@@ -96,16 +98,15 @@ Or with **pip**:
 python -m pip install -e ".[cpu,notebook]"
 ```
 
-For a Linux NVIDIA GPU, replace `cpu` with `cuda`. Then open the notebook with
-the project's Python kernel:
+For a Linux NVIDIA GPU, replace `cpu` with `cuda`. Start Jupyter from the
+repository root and open either notebook under `notebooks/`.
 
 ```bash
-jupyter notebook notebooks/ana_transformer_demo.ipynb
+jupyter notebook
 ```
 
-The notebook uses `DEVICE = "cpu"` by default. For an NVIDIA GPU, set
-`DEVICE = "cuda"`. Full training appears as a command at the end.
-**Run All** executes only the short training run.
+The translation demo uses `DEVICE = "cpu"` by default. For an NVIDIA GPU,
+set `DEVICE = "cuda"`. **Run All** starts the one-minute demo.
 
 ## Models
 
@@ -174,6 +175,9 @@ and ordered transformations. The model diagrams are available as
 [vector PDFs](diagrams/pdf/), with [editable TikZ sources](diagrams/tikz/).
 
 `python -m anatransformer` also accepts all CLI commands. Use `--help` to see
-options. To rebuild the diagrams and refresh the notebook figure, run
-`python scripts/make_model_diagrams.py`. This requires pdfLaTeX with TikZ,
-the standalone class, Latin Modern fonts, and Poppler's `pdftocairo`.
+options. The methods notebook includes vector figures for Softplus and translation
+quality. The published results supply the coordinates for the scatter plot.
+
+To rebuild the figures from TikZ, run `python scripts/make_model_diagrams.py`.
+The build uses LaTeX, pdfLaTeX, TikZ, the standalone class, Latin Modern fonts,
+`pdftocairo`, and `dvisvgm`. The notebooks use the supplied figures directly.

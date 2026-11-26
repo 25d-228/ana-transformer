@@ -1,0 +1,123 @@
+\documentclass[tikz,border=2pt]{standalone}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{ifpdf}
+\usepackage{etoolbox}
+\usetikzlibrary{matrix}
+\ifpdf
+  \pdfinfoomitdate=1 \pdftrailerid{} \pdfsuppressptexinfo=15
+\fi
+
+\definecolor{EnDe}{HTML}{414399}
+\definecolor{EnFr}{HTML}{B32A59}
+\definecolor{EnCs}{HTML}{917500}
+\definecolor{DeEn}{HTML}{354247}
+\definecolor{ink}{HTML}{303030}
+\newcommand{\pairEnDe}{EN$\to$DE}
+\newcommand{\pairEnFr}{EN$\to$FR}
+\newcommand{\pairEnCs}{EN$\to$CS}
+\newcommand{\pairDeEn}{DE$\to$EN}
+
+% Mark sizes are in printer's points, independent of the axis scales.
+\tikzset{
+  baseline mark/.style={fill=white,line width=1.1pt},
+  solid mark/.style={draw=white,line width=.4pt},
+  cross mark/.style={line width=1.85pt,line cap=rect,
+                     preaction={draw=white,line width=2.55pt}},
+  pics/transformer/.style={code={\filldraw[baseline mark] (-3pt,-3pt) rectangle (3pt,3pt);}},
+  pics/shared_projection/.style={code={\filldraw[baseline mark] (0,0) circle[radius=3.2pt];}},
+  pics/local_all_attention/.style={code={\filldraw[solid mark] (0,3.8pt)--(-3.7pt,-2.9pt)--(3.7pt,-2.9pt)--cycle;}},
+  pics/full_permutation/.style={code={\filldraw[solid mark] (0,4.1pt)--(4.1pt,0)--(0,-4.1pt)--(-4.1pt,0)--cycle;}},
+  pics/ordered_analogy/.style={code={\filldraw[solid mark] (-3.15pt,-3.15pt) rectangle (3.15pt,3.15pt);}},
+  pics/ordered_low_rank/.style={code={\filldraw[solid mark] (0,0) circle[radius=3.45pt];}},
+  pics/ordered_analogy_before/.style={code={\draw[cross mark] (-3pt,0)--(3pt,0) (0,-3pt)--(0,3pt);}},
+  pics/adaptive_ordered_analogy/.style={code={\draw[cross mark] (-2.6pt,-2.6pt)--(2.6pt,2.6pt) (-2.6pt,2.6pt)--(2.6pt,-2.6pt);}},
+  columns/.style={matrix of nodes, nodes={anchor=base west, inner sep=0pt}, inner sep=0pt},
+}
+\newcommand{\modeldata}[3]{%
+  \expandafter\def\csname label#1\endcsname{#2}%
+  \expandafter\def\csname points#1\endcsname{#3}}
+\input{translation_points.inc}
+\newcommand{\modelkey}[1]{%
+  \tikz[baseline=-.55ex]{\pic[draw=ink,fill=ink] {#1};}\enspace
+  \csname label#1\endcsname}
+\newcommand{\taskkey}[2]{%
+  \tikz[baseline=-.55ex]{\draw[#1,line width=2.5pt] (0,0)--(9pt,0);}\enspace
+  #2 \csname pair#1\endcsname}
+
+% In the plot scope, one x unit is one percent reduction and y starts at 93.55%.
+% At near ties, a short line joins the symbol to a dot at the measured position.
+\csdef{offset/ordered_analogy/EnCs}{-8pt,5pt}
+\csdef{offset/adaptive_ordered_analogy/EnCs}{-7pt,-4.5pt}
+\csdef{offset/ordered_analogy_before/EnFr}{6.5pt,-4pt}
+\csdef{offset/adaptive_ordered_analogy/EnFr}{-7pt,0pt}
+\csdef{offset/shared_projection/EnFr}{-7pt,0pt}
+\csdef{offset/shared_projection/EnCs}{7pt,0pt}
+\csdef{offset/ordered_low_rank/DeEn}{6pt,0pt}
+\newcommand{\drawpoint}[5]{%
+  \coordinate (measured) at (#2,{#3-93.55});
+  \ifcsdef{offset/\model/#1}{%
+    \edef\shiftmark{\csuse{offset/\model/#1}}%
+    \path (measured) ++(\shiftmark) coordinate (symbol);
+    \draw[#1,line width=.6pt] (measured)--(symbol);
+    \fill[#1] (measured) circle[radius=.8pt];
+    \pic[draw=#1,fill=#1] at (symbol) {\model};
+  }{\pic[draw=#1,fill=#1] at (measured) {\model};}}
+\newcommand{\labelpoint}[5]{%
+  \def\offset{-.72}\def\side{east}%
+  \ifstrequal{#1}{DeEn}{\ifdim #2pt<23pt \def\offset{.72}\def\side{west}\fi}{}%
+  \draw[black!40,line width=.45pt,shorten <=3pt] (#2,{#3-93.55}) -- ({#2+\offset},{#4-93.55});
+  \node[anchor=\side,fill=white,inner sep=.8pt,font=\sffamily\footnotesize]
+    at ({#2+\offset},{#4-93.55}) {\csname pair#1\endcsname\enspace #5\%};}
+\newcommand{\showvalues}{%
+  \ifdefstring{\model}{transformer}{%
+    \node[anchor=west,inner sep=0pt,xshift=3pt] at (baseline.east) {(0\%, 100\%)};%
+  }{%
+    \let\point\drawpoint \csname points\model\endcsname
+    \let\point\labelpoint \csname points\model\endcsname}}
+\providecommand{\SelectedModel}{}
+
+\begin{document}
+\begin{tikzpicture}[font=\sffamily\small,text=ink]
+  % A fixed page box keeps the interactive SVG and paper figure the same size.
+  \path[use as bounding box,fill=white] (-2,-3.45) rectangle (16.5,8.5);
+  \begin{pgfinterruptboundingbox}
+  \begin{scope}[x=.60cm,y=1.065cm]
+    \foreach \y in {94,96,98,100}{
+      \draw[black!12,line width=.4pt] (-.65,{\y-93.55})--(27,{\y-93.55});
+      \node[left=4pt] at (-.65,{\y-93.55}) {\y\%};}
+    \foreach \x in {0,5,10,15,20,25}{
+      \node[below=4pt] at (\x,0) {\x\%};}
+    \node[below=19pt] at (13.175,0) {Parameter reduction};
+    \node[rotate=90] at (-3.0,3.55) {BLEU relative to Original Transformer};
+    \draw[black!46,dash pattern=on 1.6pt off 2.4pt,line width=.55pt] (-.65,6.45)--(27,6.45);
+
+    \let\point\drawpoint
+    \foreach \model in \modellist {\csname points\model\endcsname}
+    \pic[draw=ink] at (0,6.45) {transformer};
+    \node[anchor=south west,inner sep=0pt,xshift=5pt,yshift=5pt]
+      (baseline) at (0,6.45) {\csname labeltransformer\endcsname};
+
+    % A notebook selection reveals one SVG group. Default PDF output has no overlays.
+    \foreach \model in \modellist {
+      \ifdefined\NotebookSVG
+        \special{dvisvgm:raw <g id="values-\model" display="none">}%
+        \showvalues
+        \special{dvisvgm:raw </g>}%
+      \else
+        \ifdefequal{\model}{\SelectedModel}{\showvalues}{}%
+      \fi}
+  \end{scope}
+
+  \matrix[columns,anchor=west,column sep=6mm] at (-.4,8.05) {
+    \taskkey{EnDe}{Multi30k} & \taskkey{EnFr}{Multi30k} &
+    \taskkey{EnCs}{Multi30k} & \taskkey{DeEn}{IWSLT14} \\};
+  \matrix[columns,anchor=north west,column sep=7mm,row sep=3.8pt,
+          font=\sffamily\fontsize{8.6}{10}\selectfont] at (-1.2,-1.43) {
+    \textbf{Baselines} & \textbf{Proposed models} & \\
+    \modelkey{transformer} & \modelkey{local_all_attention} & \modelkey{ordered_low_rank} \\
+    \modelkey{shared_projection} & \modelkey{full_permutation} & \modelkey{ordered_analogy_before} \\
+    & \modelkey{ordered_analogy} & \modelkey{adaptive_ordered_analogy} \\};
+  \end{pgfinterruptboundingbox}
+\end{tikzpicture}
+\end{document}
