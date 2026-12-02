@@ -940,7 +940,7 @@
             ],
             "adam_eps": 1e-09,
             "eval_every": 1000,
-            "seed": 44,
+            "seed": 42,
             "decode_batch_size": 32,
             "beam_size": 5,
             "microbatch": 256,
